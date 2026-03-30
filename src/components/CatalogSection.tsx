@@ -33,8 +33,8 @@ const stages: JourneyStage[] = [
     description: "Para quem está começando a olhar para si com mais sensibilidade e presença.",
     bgClass: "bg-sage-soft",
     books: [
-      { title: "Tecendo a Vida para a nossa Criança", price: "R$ 55", image: tecendoCrianca },
-      { title: "Fé com Lê, Lê com Fé", price: "R$ 65", image: feComLe },
+      { title: "Tecendo a Vida para a nossa Criança", price: "R$ 55", image: tecendoCrianca, link: "https://hotmart.com/pt-br/marketplace/produtos/tecendo-a-vida-para-a-nossa-crianca-sob-o-olha-da-psicogenealogia/D87917245P" },
+      { title: "Fé com Lê, Lê com Fé", price: "R$ 65", image: feComLe, link: "https://hotmart.com/pt-br/marketplace/produtos/fe-com-le-le-com-fe/V97168099I" },
     ],
   },
   {
@@ -43,9 +43,9 @@ const stages: JourneyStage[] = [
     description: "Obras que ampliam a percepção sobre sua história e seus vínculos.",
     bgClass: "bg-lavender-soft",
     books: [
-      { title: "O Caminho é Individual, a Caminhada é Coletiva", price: "R$ 85", image: caminho },
-      { title: "O Livro da Vida (P&B)", price: "R$ 105", image: livroVidaPb },
-      { title: "O Livro da Vida (Colorido)", price: "R$ 130", image: livroVidaColorido },
+      { title: "O Caminho é Individual, a Caminhada é Coletiva", price: "R$ 85", image: caminho, link: "https://hotmart.com/pt-br/marketplace/produtos/o-caminho-e-individual-a-caminhada-e-coletiva/V101419597E" },
+      { title: "O Livro da Vida (P&B)", price: "R$ 105", image: livroVidaPb, link: "https://hotmart.com/pt-br/marketplace/produtos/o-livro-da-vida-preto-e-branco/I97168064N" },
+      { title: "O Livro da Vida (Colorido)", price: "R$ 130", image: livroVidaColorido, link: "https://go.hotmart.com/D97168130X" },
     ],
   },
   {
@@ -55,8 +55,8 @@ const stages: JourneyStage[] = [
     bgClass: "bg-warm-soft",
     books: [
       { title: "Tecendo a Vida nas Organizações", price: "R$ 115", image: tecendoOrganizacoes },
-      { title: "O Ato Simbólico na Psicogenealogia", price: "R$ 123", image: atoSimbolico },
-      { title: "Projeto Sentido Gestacional", price: "R$ 145", image: sentidoGestacional },
+      { title: "O Ato Simbólico na Psicogenealogia", price: "R$ 123", image: atoSimbolico, link: "https://hotmart.com/pt-br/marketplace/produtos/o-ato-simbolico-na-psicogenealogia/X103458951P" },
+      { title: "Projeto Sentido Gestacional", price: "R$ 145", image: sentidoGestacional, link: "https://hotmart.com/pt-br/marketplace/produtos/hagsxd-projeto-sentido-gestacional-tjr08/K97614085L" },
     ],
   },
   {
@@ -65,8 +65,8 @@ const stages: JourneyStage[] = [
     description: "Leituras profundas para integrar conhecimento e transformação.",
     bgClass: "bg-lavender-soft",
     books: [
-      { title: "Raízes do Nome", price: "R$ 223", image: raizesDoNome },
-      { title: "Manual da Psicogenealogia", price: "R$ 230", image: manual },
+      { title: "Raízes do Nome", price: "R$ 223", image: raizesDoNome, link: "https://loja.umlivro.com.br/raizes-do-nome-leticia-kuchockowolec-baccin-7422762/p" },
+      { title: "Manual da Psicogenealogia", price: "R$ 230", image: manual, link: "https://go.hotmart.com/F101419556L" },
     ],
   },
 ];
