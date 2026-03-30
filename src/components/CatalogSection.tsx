@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 
+import tecendoCrianca from "@/assets/tecendo-crianca.png";
 import feComLe from "@/assets/fe-com-le.png";
 import caminho from "@/assets/caminho.png";
 import livroVidaPb from "@/assets/livro-vida-pb.png";
