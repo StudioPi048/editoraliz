@@ -10,6 +10,7 @@ import sentidoGestacional from "@/assets/sentido-gestacional.png";
 import tecendoOrganizacoes from "@/assets/tecendo-organizacoes.png";
 import raizesDoNome from "@/assets/raizes-do-nome.png";
 import manual from "@/assets/manual.png";
+import alfabetoDivino from "@/assets/alfabeto-divino.png";
 
 interface Book {
   title: string;
@@ -23,11 +24,12 @@ const allBooks: Book[] = [
   { title: "Fé com Lê, Lê com Fé", price: "R$ 65", image: feComLe, link: "https://hotmart.com/pt-br/marketplace/produtos/fe-com-le-le-com-fe/V97168099I" },
   { title: "O Caminho é Individual, a Caminhada é Coletiva", price: "R$ 85", image: caminho, link: "https://hotmart.com/pt-br/marketplace/produtos/o-caminho-e-individual-a-caminhada-e-coletiva/V101419597E" },
   { title: "O Livro da Vida (P&B)", price: "R$ 105", image: livroVidaPb, link: "https://hotmart.com/pt-br/marketplace/produtos/o-livro-da-vida-preto-e-branco/I97168064N" },
-  { title: "O Livro da Vida (Colorido)", price: "R$ 130", image: livroVidaColorido, link: "https://go.hotmart.com/D97168130X" },
-  { title: "Tecendo a Vida nas Organizações", price: "R$ 115", image: tecendoOrganizacoes },
+  { title: "O Livro da Vida (Colorido)", price: "R$ 110", image: livroVidaColorido, link: "https://go.hotmart.com/D97168130X" },
+  { title: "Tecendo a Vida nas Organizações", price: "R$ 110", image: tecendoOrganizacoes },
   { title: "O Ato Simbólico na Psicogenealogia", price: "R$ 123", image: atoSimbolico, link: "https://hotmart.com/pt-br/marketplace/produtos/o-ato-simbolico-na-psicogenealogia/X103458951P" },
   { title: "Projeto Sentido Gestacional", price: "R$ 145", image: sentidoGestacional, link: "https://hotmart.com/pt-br/marketplace/produtos/hagsxd-projeto-sentido-gestacional-tjr08/K97614085L" },
   { title: "Raízes do Nome", price: "R$ 223", image: raizesDoNome, link: "https://loja.umlivro.com.br/raizes-do-nome-leticia-kuchockowolec-baccin-7422762/p" },
+  { title: "Cartas Alfabeto do Divino", price: "R$ 165", image: alfabetoDivino, link: "https://go.hotmart.com/W97168120J" },
   { title: "Manual da Psicogenealogia", price: "R$ 230", image: manual, link: "https://go.hotmart.com/F101419556L" },
 ];
 
