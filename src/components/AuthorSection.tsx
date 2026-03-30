@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import leticiaBaccin from "@/assets/leticia-baccin.png";
 
 const AuthorSection = () => {
   return (
@@ -10,12 +11,13 @@ const AuthorSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="aspect-square rounded-2xl bg-accent flex items-center justify-center"
+            className="aspect-square rounded-2xl overflow-hidden"
           >
-            <div className="text-center p-8">
-              <p className="font-display text-4xl text-lavender mb-2">LB</p>
-              <p className="font-body text-sm text-muted-foreground">Letícia Baccin</p>
-            </div>
+            <img
+              src={leticiaBaccin}
+              alt="Letícia Baccin"
+              className="w-full h-full object-cover"
+            />
           </motion.div>
 
           <motion.div
