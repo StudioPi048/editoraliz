@@ -53,7 +53,7 @@ const stages: JourneyStage[] = [
     description: "Para quem deseja compreender padrões e estruturas invisíveis.",
     bgClass: "bg-warm-soft",
     books: [
-      { title: "Tecendo a Vida nas Organizações", price: "R$ 115" },
+      { title: "Tecendo a Vida nas Organizações", price: "R$ 115", image: tecendoOrganizacoes },
       { title: "O Ato Simbólico na Psicogenealogia", price: "R$ 123", image: atoSimbolico },
       { title: "Projeto Sentido Gestacional", price: "R$ 145", image: sentidoGestacional },
     ],
