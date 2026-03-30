@@ -32,7 +32,7 @@ const stages: JourneyStage[] = [
     description: "Para quem está começando a olhar para si com mais sensibilidade e presença.",
     bgClass: "bg-sage-soft",
     books: [
-      { title: "Tecendo a Vida para a nossa Criança", price: "R$ 55" },
+      { title: "Tecendo a Vida para a nossa Criança", price: "R$ 55", image: tecendoCrianca },
       { title: "Fé com Lê, Lê com Fé", price: "R$ 65", image: feComLe },
     ],
   },
