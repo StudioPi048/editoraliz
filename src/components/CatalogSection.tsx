@@ -7,6 +7,8 @@ import livroVidaPb from "@/assets/livro-vida-pb.png";
 import livroVidaColorido from "@/assets/livro-vida-colorido.png";
 import atoSimbolico from "@/assets/ato-simbolico.png";
 import sentidoGestacional from "@/assets/sentido-gestacional.png";
+import tecendoOrganizacoes from "@/assets/tecendo-organizacoes.png";
+import raizesDoNome from "@/assets/raizes-do-nome.png";
 import manual from "@/assets/manual.png";
 
 interface Book {
