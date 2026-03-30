@@ -1,11 +1,14 @@
 import { motion } from "framer-motion";
 
+import tecendoCrianca from "@/assets/tecendo-crianca.png";
 import feComLe from "@/assets/fe-com-le.png";
 import caminho from "@/assets/caminho.png";
 import livroVidaPb from "@/assets/livro-vida-pb.png";
 import livroVidaColorido from "@/assets/livro-vida-colorido.png";
 import atoSimbolico from "@/assets/ato-simbolico.png";
 import sentidoGestacional from "@/assets/sentido-gestacional.png";
+import tecendoOrganizacoes from "@/assets/tecendo-organizacoes.png";
+import raizesDoNome from "@/assets/raizes-do-nome.png";
 import manual from "@/assets/manual.png";
 
 interface Book {
@@ -29,7 +32,7 @@ const stages: JourneyStage[] = [
     description: "Para quem está começando a olhar para si com mais sensibilidade e presença.",
     bgClass: "bg-sage-soft",
     books: [
-      { title: "Tecendo a Vida para a nossa Criança", price: "R$ 55" },
+      { title: "Tecendo a Vida para a nossa Criança", price: "R$ 55", image: tecendoCrianca },
       { title: "Fé com Lê, Lê com Fé", price: "R$ 65", image: feComLe },
     ],
   },
@@ -50,7 +53,7 @@ const stages: JourneyStage[] = [
     description: "Para quem deseja compreender padrões e estruturas invisíveis.",
     bgClass: "bg-warm-soft",
     books: [
-      { title: "Tecendo a Vida nas Organizações", price: "R$ 115" },
+      { title: "Tecendo a Vida nas Organizações", price: "R$ 115", image: tecendoOrganizacoes },
       { title: "O Ato Simbólico na Psicogenealogia", price: "R$ 123", image: atoSimbolico },
       { title: "Projeto Sentido Gestacional", price: "R$ 145", image: sentidoGestacional },
     ],
@@ -61,7 +64,7 @@ const stages: JourneyStage[] = [
     description: "Leituras profundas para integrar conhecimento e transformação.",
     bgClass: "bg-lavender-soft",
     books: [
-      { title: "Raízes do Nome", price: "R$ 223" },
+      { title: "Raízes do Nome", price: "R$ 223", image: raizesDoNome },
       { title: "Manual da Psicogenealogia", price: "R$ 230", image: manual },
     ],
   },
