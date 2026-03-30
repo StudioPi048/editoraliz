@@ -64,7 +64,7 @@ const stages: JourneyStage[] = [
     description: "Leituras profundas para integrar conhecimento e transformação.",
     bgClass: "bg-lavender-soft",
     books: [
-      { title: "Raízes do Nome", price: "R$ 223" },
+      { title: "Raízes do Nome", price: "R$ 223", image: raizesDoNome },
       { title: "Manual da Psicogenealogia", price: "R$ 230", image: manual },
     ],
   },
