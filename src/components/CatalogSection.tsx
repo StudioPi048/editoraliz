@@ -71,36 +71,50 @@ const stages: JourneyStage[] = [
   },
 ];
 
-const BookCard = ({ book, index }: { book: Book; index: number }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.6, delay: index * 0.1 }}
-    className="group cursor-pointer"
-  >
-    <div className="aspect-[3/4] rounded-lg overflow-hidden bg-muted mb-4 relative">
-      {book.image ? (
-        <img
-          src={book.image}
-          alt={book.title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          loading="lazy"
-        />
+const BookCard = ({ book, index }: { book: Book; index: number }) => {
+  const content = (
+    <>
+      <div className="aspect-[3/4] rounded-lg overflow-hidden bg-muted mb-4 relative">
+        {book.image ? (
+          <img
+            src={book.image}
+            alt={book.title}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-accent p-6">
+            <p className="font-display text-center text-accent-foreground text-sm leading-relaxed">
+              {book.title}
+            </p>
+          </div>
+        )}
+      </div>
+      <h4 className="font-display text-sm md:text-base text-foreground leading-snug mb-1">
+        {book.title}
+      </h4>
+      <p className="font-body text-sm text-lavender font-medium">{book.price}</p>
+    </>
+  );
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className="group cursor-pointer"
+    >
+      {book.link ? (
+        <a href={book.link} target="_blank" rel="noopener noreferrer">
+          {content}
+        </a>
       ) : (
-        <div className="w-full h-full flex items-center justify-center bg-accent p-6">
-          <p className="font-display text-center text-accent-foreground text-sm leading-relaxed">
-            {book.title}
-          </p>
-        </div>
+        content
       )}
-    </div>
-    <h4 className="font-display text-sm md:text-base text-foreground leading-snug mb-1">
-      {book.title}
-    </h4>
-    <p className="font-body text-sm text-lavender font-medium">{book.price}</p>
-  </motion.div>
-);
+    </motion.div>
+  );
+};
 
 const CatalogSection = () => {
   return (
