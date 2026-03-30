@@ -10,6 +10,7 @@ import sentidoGestacional from "@/assets/sentido-gestacional.png";
 import tecendoOrganizacoes from "@/assets/tecendo-organizacoes.png";
 import raizesDoNome from "@/assets/raizes-do-nome.png";
 import manual from "@/assets/manual.png";
+import alfabetoDivino from "@/assets/alfabeto-divino.png";
 
 interface Book {
   title: string;
