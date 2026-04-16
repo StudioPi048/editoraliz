@@ -27,7 +27,7 @@ const allBooks: Book[] = [
   { title: "O Livro da Vida (Colorido)", price: "R$ 130", image: livroVidaColorido, link: "https://go.hotmart.com/D97168130X" },
   { title: "Tecendo a Vida nas Organizações", price: "R$ 110", image: tecendoOrganizacoes },
   { title: "O Ato Simbólico na Psicogenealogia", price: "R$ 123", image: atoSimbolico, link: "https://hotmart.com/pt-br/marketplace/produtos/o-ato-simbolico-na-psicogenealogia/X103458951P" },
-  { title: "Projeto Sentido Gestacional", price: "R$ 145", image: sentidoGestacional, link: "https://hotmart.com/pt-br/marketplace/produtos/hagsxd-projeto-sentido-gestacional-tjr08/K97614085L" },
+  { title: "Projeto Sentido Gestacional", price: "R$ 145", image: sentidoGestacional, link: "https://go.hotmart.com/N97168080L?dp=1" },
   { title: "Raízes do Nome", price: "R$ 223", image: raizesDoNome, link: "https://loja.umlivro.com.br/raizes-do-nome-leticia-kuchockowolec-baccin-7422762/p" },
   { title: "Cartas Alfabeto do Divino", price: "R$ 165", image: alfabetoDivino, link: "https://go.hotmart.com/W97168120J" },
   { title: "Manual da Psicogenealogia", price: "R$ 230", image: manual, link: "https://go.hotmart.com/F101419556L" },
