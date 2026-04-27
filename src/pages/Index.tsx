@@ -1,3 +1,4 @@
+import PreSaleBanner from "@/components/PreSaleBanner";
 import HeroSection from "@/components/HeroSection";
 import HookSection from "@/components/HookSection";
 import AboutSection from "@/components/AboutSection";
@@ -11,6 +12,7 @@ import Footer from "@/components/Footer";
 const Index = () => {
   return (
     <main className="overflow-x-hidden">
+      <PreSaleBanner />
       <HeroSection />
       <HookSection />
       <AboutSection />
