@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Flame, ShoppingBag } from "lucide-react";
-import bannerImage from "@/assets/banner-prevenda.png";
+import bannerImage from "@/assets/codigo-sagrado.png";
 
 const BUY_URL =
   "https://hotmart.com/pt-br/marketplace/produtos/o-codigo-secreto-do-dentes/X106406130U";
