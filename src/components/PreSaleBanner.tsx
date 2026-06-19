@@ -1,35 +1,50 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Flame, ShoppingBag } from "lucide-react";
 import bannerImage from "@/assets/banner-prevenda.png";
 
-const FORM_URL =
-  "https://docs.google.com/forms/d/1Jo3TLST_9AeDUVUN9ODtX1t9Gje-K08-0VJmsAT9LiM/viewform";
+const BUY_URL =
+  "https://hotmart.com/pt-br/marketplace/produtos/o-codigo-secreto-do-dentes/X106406130U";
 
 const PreSaleBanner = () => {
   return (
     <section
-      aria-label="Pré-venda - O Código Sagrado dos Dentes"
-      className="relative w-full bg-gradient-to-b from-background via-accent/30 to-background px-4 sm:px-6 md:px-10 pt-6 md:pt-8 pb-8 md:pb-10"
+      aria-label="O Código Sagrado dos Dentes — Disponível para compra"
+      className="relative w-full bg-gradient-to-b from-background via-accent/40 to-background px-4 sm:px-6 md:px-10 pt-6 md:pt-8 pb-8 md:pb-12"
     >
+      {/* Glow highlight behind the banner */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[80%] bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.15),transparent_70%)] pointer-events-none" />
+
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="relative max-w-6xl mx-auto rounded-2xl md:rounded-[28px] overflow-hidden ring-1 ring-primary/15 shadow-[0_30px_60px_-25px_hsl(var(--deep)/0.55),0_8px_20px_-12px_hsl(var(--deep)/0.4)]"
+        className="relative max-w-6xl mx-auto rounded-2xl md:rounded-[28px] overflow-hidden ring-1 ring-warm/30 shadow-[0_30px_60px_-25px_hsl(var(--deep)/0.55),0_8px_20px_-12px_hsl(var(--deep)/0.4)]"
       >
-        {/* Pre-sale ribbon */}
+        {/* Launch ribbon */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-background/90 backdrop-blur-sm text-foreground text-[10px] md:text-xs font-body tracking-[0.2em] uppercase shadow-md ring-1 ring-primary/20">
-            <Sparkles className="w-3 h-3 text-warm" />
-            Pré-venda · Lançamento
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warm text-background text-[10px] md:text-xs font-body tracking-[0.2em] uppercase shadow-md ring-1 ring-warm/40">
+            <Flame className="w-3 h-3 text-background" />
+            Já Disponível
           </span>
         </div>
+
+        {/* "Novo" floating badge */}
+        <motion.div
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-4 right-4 md:top-6 md:right-6 z-20"
+        >
+          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-[10px] md:text-xs font-body tracking-[0.15em] uppercase shadow-[0_6px_20px_-6px_hsl(var(--primary)/0.8)] ring-1 ring-primary-foreground/20">
+            <ShoppingBag className="w-3 h-3" />
+            Lançamento
+          </span>
+        </motion.div>
 
         {/* Image with overlay for legibility on the right side */}
         <div className="relative">
           <img
             src={bannerImage}
-            alt="Pré-venda - O Código Sagrado dos Dentes, por Letícia Kuchockowolec Baccin"
+            alt="O Código Sagrado dos Dentes — Letícia Kuchockowolec Baccin"
             className="w-full h-auto block select-none"
             draggable={false}
           />
@@ -42,12 +57,13 @@ const PreSaleBanner = () => {
         {/* CTA — desktop: bottom-right safe zone; mobile: bottom-center */}
         <div className="absolute inset-0 flex md:items-end md:justify-end items-end justify-center p-4 sm:p-6 md:p-8 lg:p-10">
           <a
-            href={FORM_URL}
+            href={BUY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 px-5 sm:px-6 md:px-7 py-3 md:py-3.5 rounded-full bg-primary text-primary-foreground font-body text-xs sm:text-sm tracking-wide shadow-[0_12px_30px_-10px_hsl(var(--primary)/0.7)] ring-1 ring-primary-foreground/10 hover:translate-y-[-1px] hover:shadow-[0_18px_40px_-12px_hsl(var(--primary)/0.85)] transition-all duration-300"
+            className="group inline-flex items-center gap-2.5 px-6 sm:px-7 md:px-8 py-3.5 md:py-4 rounded-full bg-warm text-background font-body text-sm sm:text-base font-medium tracking-wide shadow-[0_12px_30px_-10px_hsl(var(--warm)/0.7)] ring-1 ring-background/20 hover:translate-y-[-2px] hover:shadow-[0_18px_45px_-12px_hsl(var(--warm)/0.9)] transition-all duration-300"
           >
-            <span>Garanta sua pré-venda</span>
+            <ShoppingBag className="w-4 h-4" />
+            <span>Comprar agora</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </a>
         </div>
