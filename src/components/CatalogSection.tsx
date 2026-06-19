@@ -11,7 +11,7 @@ import tecendoOrganizacoes from "@/assets/tecendo-organizacoes.png";
 import raizesDoNome from "@/assets/raizes-do-nome.png";
 import manual from "@/assets/manual.png";
 import alfabetoDivino from "@/assets/alfabeto-divino.png";
-import codigoSagrado from "@/assets/banner-prevenda.png";
+import codigoSagrado from "@/assets/codigo-sagrado.png";
 
 interface Book {
   title: string;
