@@ -44,7 +44,7 @@ const BookCard = ({ book, index }: { book: Book; index: number }) => {
           <img
             src={book.image}
             alt={book.title}
-            className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${isBannerImage ? "object-[50%_35%]" : ""}`}
+            className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${isBannerImage ? "object-bottom" : ""}`}
             loading="lazy"
           />
         ) : (
