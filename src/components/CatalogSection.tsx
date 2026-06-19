@@ -36,7 +36,6 @@ const allBooks: Book[] = [
 ];
 
 const BookCard = ({ book, index }: { book: Book; index: number }) => {
-  const isBannerImage = book.title === "O Código Sagrado dos Dentes";
   const content = (
     <>
       <div className="aspect-[3/4] rounded-lg overflow-hidden bg-muted mb-4 relative">
@@ -44,7 +43,7 @@ const BookCard = ({ book, index }: { book: Book; index: number }) => {
           <img
             src={book.image}
             alt={book.title}
-            className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${isBannerImage ? "object-[50%_75%]" : ""}`}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
           />
         ) : (
