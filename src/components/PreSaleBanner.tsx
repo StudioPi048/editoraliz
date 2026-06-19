@@ -9,16 +9,16 @@ const PreSaleBanner = () => {
   return (
     <section
       aria-label="O Código Sagrado dos Dentes — Disponível para compra"
-      className="relative w-full bg-gradient-to-b from-background via-accent/40 to-background px-4 sm:px-6 md:px-10 pt-6 md:pt-8 pb-8 md:pb-12"
+      className="relative w-full bg-gradient-to-b from-background via-accent/40 to-background px-2 sm:px-4 md:px-6 pt-2 md:pt-4 pb-4 md:pb-6"
     >
-      {/* Glow highlight behind the banner */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] h-[80%] bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.15),transparent_70%)] pointer-events-none" />
+      {/* Warm golden glow behind the banner */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92%] h-[85%] bg-[radial-gradient(circle_at_center,hsl(var(--warm)/0.22),transparent_70%)] pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="relative max-w-6xl mx-auto rounded-2xl md:rounded-[28px] overflow-hidden ring-1 ring-warm/30 shadow-[0_30px_60px_-25px_hsl(var(--deep)/0.55),0_8px_20px_-12px_hsl(var(--deep)/0.4)]"
+        className="relative max-w-7xl mx-auto rounded-xl md:rounded-2xl overflow-hidden ring-[3px] ring-warm/60 shadow-[0_30px_60px_-25px_hsl(var(--deep)/0.55),0_0_60px_-20px_hsl(var(--warm)/0.45)]"
       >
         {/* Launch ribbon */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
@@ -68,8 +68,8 @@ const PreSaleBanner = () => {
           </a>
         </div>
 
-        {/* Subtle inner highlight for relief */}
-        <div className="pointer-events-none absolute inset-0 rounded-2xl md:rounded-[28px] ring-1 ring-inset ring-white/5" />
+        {/* Inner golden border highlight for relief */}
+        <div className="pointer-events-none absolute inset-0 rounded-xl md:rounded-2xl ring-[6px] ring-inset ring-warm/10" />
       </motion.div>
     </section>
   );
