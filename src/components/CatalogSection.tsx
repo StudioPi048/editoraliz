@@ -21,6 +21,7 @@ interface Book {
 }
 
 const allBooks: Book[] = [
+  { title: "O Código Sagrado dos Dentes", price: "R$ 135", image: codigoSagrado, link: "https://hotmart.com/pt-br/marketplace/produtos/o-codigo-secreto-do-dentes/X106406130U" },
   { title: "Tecendo a Vida para a nossa Criança", price: "R$ 55", image: tecendoCrianca, link: "https://hotmart.com/pt-br/marketplace/produtos/tecendo-a-vida-para-a-nossa-crianca-sob-o-olha-da-psicogenealogia/D87917245P" },
   { title: "Fé com Lê, Lê com Fé", price: "R$ 65", image: feComLe, link: "https://hotmart.com/pt-br/marketplace/produtos/fe-com-le-le-com-fe/V97168099I" },
   { title: "O Caminho é Individual, a Caminhada é Coletiva", price: "R$ 85", image: caminho, link: "https://hotmart.com/pt-br/marketplace/produtos/o-caminho-e-individual-a-caminhada-e-coletiva/V101419597E" },
