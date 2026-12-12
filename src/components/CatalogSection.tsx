@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 
+import vladimirTabuaEsmeralda from "@/assets/vladimir-e-a-tabua-de-esmeralda.jpg.asset.json";
+import irmaClecy from "@/assets/irma-clecy-a-mae-dos-migrantes.jpg.asset.json";
 import tecendoCrianca from "@/assets/tecendo-crianca.png";
 import feComLe from "@/assets/fe-com-le.png";
 import caminho from "@/assets/caminho.png";
@@ -15,12 +17,28 @@ import codigoSagrado from "@/assets/codigo-sagrado.png";
 
 interface Book {
   title: string;
-  price: string;
+  price?: string;
   image?: string;
   link?: string;
+  linkLabel?: string;
+  containImage?: boolean;
 }
 
 const allBooks: Book[] = [
+  {
+    title: "Vladimir e a Tábua de Esmeralda",
+    image: vladimirTabuaEsmeralda.url,
+    link: "https://loja.umlivro.com.br/vladimir-e-a-tabua-de-esmeralda--autoconhecimento--relacionamento-e-transicao-de-carreira-sob-a-otica-da-psicogenealogi-8507665/p",
+    linkLabel: "Ver na Um Livro",
+    containImage: true,
+  },
+  {
+    title: "Irmã Clecy: A mãe dos migrantes",
+    image: irmaClecy.url,
+    link: "https://loja.umlivro.com.br/irma-clecy--a-mae-dos-migrantes-8515869/p",
+    linkLabel: "Ver na Um Livro",
+    containImage: true,
+  },
   { title: "O Código Sagrado dos Dentes", price: "R$ 135", image: codigoSagrado, link: "https://hotmart.com/pt-br/marketplace/produtos/o-codigo-secreto-do-dentes/X106406130U" },
   { title: "Tecendo a Vida para a nossa Criança", price: "R$ 55", image: tecendoCrianca, link: "https://hotmart.com/pt-br/marketplace/produtos/tecendo-a-vida-para-a-nossa-crianca-sob-o-olha-da-psicogenealogia/D87917245P" },
   { title: "Fé com Lê, Lê com Fé", price: "R$ 65", image: feComLe, link: "https://hotmart.com/pt-br/marketplace/produtos/fe-com-le-le-com-fe/V97168099I" },
@@ -36,6 +54,8 @@ const allBooks: Book[] = [
 ];
 
 const BookCard = ({ book, index }: { book: Book; index: number }) => {
+  const secondaryText = book.price ?? book.linkLabel;
+
   const content = (
     <>
       <div className="aspect-[3/4] rounded-lg overflow-hidden bg-muted mb-4 relative">
@@ -43,7 +63,7 @@ const BookCard = ({ book, index }: { book: Book; index: number }) => {
           <img
             src={book.image}
             alt={book.title}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className={`w-full h-full ${book.containImage ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-105`}
             loading="lazy"
           />
         ) : (
@@ -57,7 +77,9 @@ const BookCard = ({ book, index }: { book: Book; index: number }) => {
       <h4 className="font-display text-sm md:text-base text-foreground leading-snug mb-1">
         {book.title}
       </h4>
-      <p className="font-body text-sm text-lavender font-medium">{book.price}</p>
+      {secondaryText && (
+        <p className="font-body text-sm text-lavender font-medium">{secondaryText}</p>
+      )}
     </>
   );
 
