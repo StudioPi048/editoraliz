@@ -5,8 +5,8 @@ import { catalogAnchor } from "@/lib/catalog-navigation";
 import scene from "@/assets/mesa-editorial.webp.asset.json";
 import sceneMobile from "@/assets/mesa-editorial-mobile.webp.asset.json";
 import { ArrowDown } from "lucide-react";
-import manual from "@/assets/manual.png";
-import codigoSagrado from "@/assets/codigo-sagrado.png";
+import manual from "@/assets/manual-da-psicogenealogia-mockup.webp";
+import codigoSagrado from "@/assets/codigo-sagrado-dos-dentes-mockup.webp";
 
 const HeroSection = () => {
   const location = useLocation();
@@ -48,11 +48,11 @@ const HeroSection = () => {
             {/* structural rules */}
             <div aria-hidden="true" className="absolute inset-4 border border-ink/15" />
             <div aria-hidden="true" className="absolute inset-x-4 bottom-[14%] h-px bg-ink/15" />
-            <Link id="hero-manual" onClick={event => openBook(event, "manual-psicogenealogia", "hero-manual")} to={bookPath("manual-psicogenealogia")} aria-label="Ver detalhes: Manual da Psicogenealogia" className="absolute left-[8%] top-[9%] w-[37%] -rotate-[3deg]">
-              <img src={manual} alt="Capa de Manual da Psicogenealogia" width={1080} height={1920} className="block w-full border border-ink/30 shadow-[3px_4px_5px_hsl(var(--ed-ink)/0.35)]" />
+            <Link id="hero-manual" onClick={event => openBook(event, "manual-psicogenealogia", "hero-manual")} to={bookPath("manual-psicogenealogia")} aria-label="Ver detalhes: Manual da Psicogenealogia" className="absolute left-[7%] top-[10%] w-[40%]">
+              <img src={manual} alt="Capa de Manual da Psicogenealogia" width={800} height={1179} className="block h-auto w-full" />
             </Link>
-            <Link id="hero-codigo" onClick={event => openBook(event, "codigo-sagrado-dentes", "hero-codigo")} to={bookPath("codigo-sagrado-dentes")} aria-label="Ver detalhes: O Código Sagrado dos Dentes" className="absolute right-[8%] top-[17%] w-[41%] rotate-[3deg]">
-              <img src={codigoSagrado} alt="Capa de O Código Sagrado dos Dentes" width={1320} height={1755} className="block w-full border border-ink/30 shadow-[3px_4px_5px_hsl(var(--ed-ink)/0.35)]" />
+            <Link id="hero-codigo" onClick={event => openBook(event, "codigo-sagrado-dentes", "hero-codigo")} to={bookPath("codigo-sagrado-dentes")} aria-label="Ver detalhes: O Código Sagrado dos Dentes" className="absolute right-[7%] top-[9%] w-[40%]">
+              <img src={codigoSagrado} alt="Capa de O Código Sagrado dos Dentes" width={800} height={1221} className="block h-auto w-full" />
             </Link>
             <p className="absolute inset-x-4 bottom-2 bg-paper/95 p-1.5 font-ui text-[10px] leading-relaxed text-ink sm:inset-x-6 sm:bottom-4 sm:p-2 sm:text-xs">Manual da Psicogenealogia<br />O Código Sagrado dos Dentes</p>
           </div>
