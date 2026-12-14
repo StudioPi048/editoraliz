@@ -99,6 +99,26 @@ describe("CatalogSection", () => {
     expect(screen.queryByText(/Frete e disponibilidade na loja/)).not.toBeInTheDocument();
   });
 
+  it("ignores old ?tema= links: no theme buttons, all 14 books, other filters still apply", () => {
+    const at = (url: string) => baseRender(<MemoryRouter initialEntries={[url]}><CatalogSection /></MemoryRouter>);
+    const { unmount } = at("/?tema=memoria-familia#catalogo");
+    expect(screen.queryByRole("group", { name: "Filtrar por tema" })).not.toBeInTheDocument();
+    expect(within(screen.getByRole("list", { name: "Obras do catálogo" })).getAllByRole("listitem")).toHaveLength(14);
+    expect(screen.queryByRole("button", { name: "Limpar filtros" })).not.toBeInTheDocument();
+    unmount();
+    at("/?tema=espiritualidade&formato=baralho#catalogo");
+    const items = within(screen.getByRole("list", { name: "Obras do catálogo" })).getAllByRole("listitem");
+    expect(items).toHaveLength(1);
+    expect(items[0]).toHaveTextContent("Cartas Alfabeto do Divino");
+  });
+
+  it("still finds Raízes do Nome by search", () => {
+    baseRender(<MemoryRouter initialEntries={["/?q=Raízes"]}><CatalogSection /></MemoryRouter>);
+    const items = within(screen.getByRole("list", { name: "Obras do catálogo" })).getAllByRole("listitem");
+    expect(items).toHaveLength(1);
+    expect(items[0]).toHaveTextContent("Raízes do Nome");
+  });
+
   it("never labels a Hotmart URL as another store", () => {
     render(<CatalogSection />);
     cards().forEach((item) => {

@@ -7,7 +7,7 @@ import { useCatalogNavigation } from "@/hooks/use-catalog-navigation";
 import { applyBookHead } from "@/lib/book-head";
 import { relatedBooks } from "@/lib/catalog-search";
 import ProductImageDialog from "@/components/ProductImageDialog";
-import { editorial, themeLabels } from "@/data/editorial";
+import { editorial } from "@/data/editorial";
 import Comparison from "@/components/Comparison";
 
 export default function BookDetail() {
@@ -43,14 +43,14 @@ export default function BookDetail() {
         {metadata?.author && <p className="mt-4 font-body">Autoria: {metadata.author}</p>}
         {metadata?.editor && <p className="mt-3 font-body">Organização: {metadata.editor}</p>}{metadata?.illustrator && <p className="mt-3 font-body">Ilustração: {metadata.illustrator}</p>}{metadata?.publisher && <p className="mt-3 font-body">Responsabilidade empresarial: {metadata.publisher}</p>}
         <dl className="mt-6 space-y-3 border-y border-rule py-5 font-ui text-sm">{book.isbn && <div><dt className="font-semibold text-slate">ISBN</dt><dd className="tabular">{book.isbn}</dd></div>}{book.id.startsWith("livro-da-vida-") && <div><dt className="font-semibold text-slate">Versão</dt><dd>{book.id.endsWith("pb") ? "P&B" : "Colorido"}</dd></div>}{metadata?.format && <div><dt>Formato</dt><dd>{metadata.format}</dd></div>}{metadata?.pages && <div><dt>Páginas</dt><dd>{metadata.pages}</dd></div>}{metadata?.edition && <div><dt>Edição</dt><dd>{metadata.edition}</dd></div>}{metadata?.year && <div><dt>Ano</dt><dd>{metadata.year}</dd></div>}</dl>
-        {metadata?.description && <p className="mt-6 font-body leading-relaxed">{metadata.description}</p>}{metadata?.themes?.length > 0 && <p className="mt-4 font-ui text-sm">Temas: {metadata.themes.map(theme => themeLabels[theme]).join(" · ")}</p>}
+        {metadata?.description && <p className="mt-6 font-body leading-relaxed">{metadata.description}</p>}
         <p className="mt-7 tabular font-ui text-2xl font-semibold">{book.price}</p><p className="mt-2 font-ui text-sm leading-relaxed">Preço à vista. Conferido em {lastChecked}. Frete e disponibilidade na loja.</p>
         <a href={book.link} target="_blank" rel="noopener noreferrer" className="editorial-action mt-5 bg-slate text-warm-white" aria-label={`${ctaLabelFor(book)}: ${book.title} (abre em nova aba)`}>{ctaLabelFor(book)}<ArrowUpRight size={18} aria-hidden="true" /></a>
         <div className="mt-4"><button onClick={copy} className="editorial-action"><Share2 size={17} aria-hidden="true" />Copiar link</button><p role="status" className="mt-2 font-ui text-sm">{feedback}</p></div>
         {book.id.startsWith("livro-da-vida-") && <div className="mt-5"><Comparison /></div>}
         {book.id === "alfabeto-divino" && <div className="mt-6 border-t border-rule pt-5"><h2 className="font-display text-2xl font-semibold">Cartas Alfabeto do Divino</h2><p className="mt-3 font-body text-sm leading-relaxed">Imagem promocional do produto. Consulte as especificações na Hotmart. Não há visualização de faces ou conteúdo interno nesta ficha.</p><ProductImageDialog image={book.image} title={book.title} /></div>}
       </div></div>
-      {related.length > 0 && <section className="mt-12 border-t border-rule pt-8"><h2 className="font-display text-2xl">Leituras relacionadas</h2><div className="mt-4 flex flex-wrap gap-4">{related.map(({ book: item, shared }) => <div key={item.id} className="max-w-lg"><Link to={bookPath(item.id)} onClick={event => openBook(event, item.id, "")} className="editorial-action">{item.title}</Link><p className="mt-2 font-body text-sm">Afinidade: {shared.map(theme => themeLabels[theme]).join(" · ")}.</p></div>)}</div></section>}
+      {related.length > 0 && <section className="mt-12 border-t border-rule pt-8"><h2 className="font-display text-2xl">Leituras relacionadas</h2><div className="mt-4 flex flex-wrap gap-4">{related.map(({ book: item }) => <div key={item.id} className="max-w-lg"><Link to={bookPath(item.id)} onClick={event => openBook(event, item.id, "")} className="editorial-action">{item.title}</Link></div>)}</div></section>}
     </>}
   </div></main>;
 }
