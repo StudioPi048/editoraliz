@@ -1,7 +1,8 @@
+import { Link } from "react-router-dom";
 const links = [
-  { href: "#catalogo", label: "Catálogo" },
-  { href: "#guia", label: "Por onde começar" },
-  { href: "#autora", label: "Autora" },
+  { href: "/#catalogo", label: "Catálogo" },
+  { href: "/#guia", label: "Guia de leitura" },
+  { href: "/#sobre", label: "Sobre a Editora" },
 ];
 
 const focus = "rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate";
@@ -15,9 +16,9 @@ const Navbar = () => (
       <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 font-ui text-sm font-semibold sm:gap-x-8">
         {links.map((l) => (
           <li key={l.href}>
-            <a href={l.href} className={`text-ink/75 hover:text-ink underline-offset-4 hover:underline ${focus}`}>
+            <Link to={l.href} className={`text-ink/75 hover:text-ink underline-offset-4 hover:underline ${focus}`}>
               {l.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

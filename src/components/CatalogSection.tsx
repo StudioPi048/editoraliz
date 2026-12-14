@@ -1,148 +1,33 @@
-import vladimirTabuaEsmeralda from "@/assets/vladimir-e-a-tabua-de-esmeralda.jpg.asset.json";
-import irmaClecy from "@/assets/irma-clecy-a-mae-dos-migrantes.jpg.asset.json";
-import tecendoCrianca from "@/assets/tecendo-crianca.png";
-import feComLe from "@/assets/fe-com-le.png";
-import caminho from "@/assets/caminho.png";
-import livroVidaPb from "@/assets/livro-vida-pb.png";
-import livroVidaColorido from "@/assets/livro-vida-colorido.png";
-import atoSimbolico from "@/assets/ato-simbolico.png";
-import sentidoGestacional from "@/assets/sentido-gestacional.png";
-import tecendoOrganizacoes from "@/assets/tecendo-organizacoes.png";
-import raizesDoNome from "@/assets/raizes-do-nome.png";
-import manual from "@/assets/manual.png";
-import alfabetoDivino from "@/assets/alfabeto-divino.png";
-import codigoSagrado from "@/assets/codigo-sagrado.png";
+import { useSearchParams } from "react-router-dom";
+import { Search, SlidersHorizontal } from "lucide-react";
+import { allBooks, lastChecked } from "@/data/catalog";
 import commerce from "@/data/commerce.json";
+import { availableThemes, selectBooks } from "@/lib/catalog-search";
+import BookCard from "./BookCard";
+import Comparison from "./Comparison";
+export { allBooks, formatPrice, merchantFor, ctaLabelFor, lastChecked } from "@/data/catalog";
 
-export interface Book {
-  id: string;
-  title: string;
-  price: string;
-  link: string;
-  image?: string;
-  containImage?: boolean;
-}
-
-const covers: Omit<Book, "price" | "link">[] = [
-  {
-    id: "vladimir-tabua-esmeralda",
-    title: "Vladimir e a Tábua de Esmeralda",
-    image: vladimirTabuaEsmeralda.url,
-    containImage: true,
-  },
-  {
-    id: "irma-clecy",
-    title: "Irmã Clecy: A mãe dos migrantes",
-    image: irmaClecy.url,
-    containImage: true,
-  },
-  { id: "codigo-sagrado-dentes", title: "O Código Sagrado dos Dentes", image: codigoSagrado },
-  { id: "tecendo-vida-crianca", title: "Tecendo a Vida para a nossa Criança", image: tecendoCrianca },
-  { id: "fe-com-le", title: "Fé com Lê, Lê com Fé", image: feComLe },
-  { id: "caminho-individual", title: "O Caminho é Individual, a Caminhada é Coletiva", image: caminho },
-  { id: "livro-da-vida-pb", title: "O Livro da Vida (P&B)", image: livroVidaPb },
-  { id: "livro-da-vida-colorido", title: "O Livro da Vida (Colorido)", image: livroVidaColorido },
-  { id: "tecendo-vida-organizacoes", title: "Tecendo a Vida nas Organizações", image: tecendoOrganizacoes },
-  { id: "ato-simbolico", title: "O Ato Simbólico na Psicogenealogia", image: atoSimbolico },
-  { id: "sentido-gestacional", title: "Projeto Sentido Gestacional", image: sentidoGestacional },
-  { id: "raizes-do-nome", title: "Raízes do Nome", image: raizesDoNome },
-  { id: "alfabeto-divino", title: "Cartas Alfabeto do Divino", image: alfabetoDivino },
-  { id: "manual-psicogenealogia", title: "Manual da Psicogenealogia", image: manual },
-];
-
-type CommerceEntry = { merchant: string; priceCents: number; url: string; isbn?: string };
-const commerceBooks = commerce.books as Record<string, CommerceEntry>;
-
-const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 2 });
-export const formatPrice = (cents: number) => brl.format(cents / 100);
-
-export const allBooks: Book[] = covers.map((b) => {
-  const c = commerceBooks[b.id];
-  return { ...b, price: formatPrice(c.priceCents), link: c.url };
-});
-
-export const lastChecked = commerce.lastChecked.split("-").reverse().join("/");
-
-export const merchantFor = (url?: string) => {
-  if (!url) return undefined;
-  if (url.includes("umlivro.com.br")) return "Um Livro";
-  if (url.includes("hotmart.com")) return "Hotmart";
-  return undefined;
-};
-
-export const ctaLabelFor = (book: Book) => {
-  const merchant = merchantFor(book.link);
-  return merchant ? `Comprar na ${merchant}` : "Ver detalhes";
-};
-
-const BookCard = ({ book }: { book: Book }) => {
-  const cta = ctaLabelFor(book);
-  return (
-    <li id={`livro-${book.id}`} className="scroll-anchor flex">
-      <a
-        href={book.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${cta}: ${book.title} (abre em nova aba)`}
-        aria-describedby={`preco-${book.id}`}
-        className="group flex w-full flex-col bg-warm-white border border-rule transition-colors hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate"
-      >
-        <div className="bg-paper border-b border-rule p-3 sm:p-5">
-          <div className="aspect-[3/4] flex items-center justify-center">
-            <img
-              src={book.image}
-              alt={book.title}
-              className="h-full w-full object-contain drop-shadow-[2px_3px_0_hsl(var(--ed-ink)/0.14)]"
-              loading="lazy"
-            />
-          </div>
-        </div>
-        <div className="flex flex-1 flex-col gap-3 p-3 sm:p-4">
-          <h3 className="font-display text-[0.95rem] sm:text-lg font-semibold leading-snug text-ink">
-            {book.title}
-          </h3>
-          <div className="mt-auto flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-3 sm:gap-y-1.5 border-t border-rule pt-3 font-ui">
-            <span id={`preco-${book.id}`} className="tabular whitespace-nowrap text-sm sm:text-base font-semibold text-ink">{book.price}</span>
-            <span className="inline-flex max-w-full items-center gap-1.5 text-xs leading-snug sm:text-sm font-semibold text-slate underline-offset-4 group-hover:underline">
-              <span className="min-w-0">{cta}</span>
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 transition-transform motion-safe:group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.25"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
-            </span>
-          </div>
-        </div>
-      </a>
-    </li>
-  );
-};
-
-const CatalogSection = () => {
-  return (
-    <section id="catalogo" aria-labelledby="catalogo-titulo" className="scroll-anchor bg-paper border-t border-rule">
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <header className="mb-8 md:mb-10 flex flex-col gap-4 border-b border-ink pb-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 id="catalogo-titulo" className="font-display text-4xl md:text-5xl font-bold text-ink">
-              Catálogo
-            </h2>
-            <p className="mt-2 font-ui text-sm font-medium text-ink/70">
-              <span className="tabular">{allBooks.length}</span> obras
-            </p>
-          </div>
-          <nav aria-label="Atalhos do catálogo" className="font-ui text-sm font-semibold text-slate flex flex-wrap gap-x-6 gap-y-2">
-            <a href="#guia" className="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate">Por onde começar</a>
-            <a href="#autora" className="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate">Sobre a autora</a>
-          </nav>
-        </header>
-        <p className="-mt-4 mb-6 md:-mt-5 md:mb-8 font-ui text-xs sm:text-sm text-ink/65">
-          Preços à vista. Frete e disponibilidade na loja. Última conferência: <time className="tabular" dateTime={commerce.lastChecked}>{lastChecked}</time>.
-        </p>
-        <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
-          {allBooks.map((book) => (
-            <BookCard key={book.id} book={book} />
-          ))}
-        </ul>
+export default function CatalogSection() {
+  const [params, setParams] = useSearchParams();
+  const query = params.get("q") ?? "", theme = params.get("tema") ?? "", sort = params.get("ordem") ?? "editorial";
+  const books = selectBooks(query, theme, sort);
+  const update = (key: string, value: string) => setParams(previous => { const next = new URLSearchParams(previous); value ? next.set(key, value) : next.delete(key); return next; });
+  const clear = () => setParams(previous => { const next = new URLSearchParams(previous); ["q", "tema", "ordem"].forEach(key => next.delete(key)); return next; });
+  return <section id="catalogo" aria-labelledby="catalogo-titulo" className="scroll-anchor border-t border-rule bg-paper">
+    <div className="editorial-container py-12 md:py-16">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-5">
+        <div><h2 id="catalogo-titulo" className="font-display text-4xl font-bold md:text-5xl">Catálogo</h2><p role="status" aria-live="polite" className="mt-2 font-ui text-sm text-slate"><span className="tabular">{books.length}</span> {books.length === 1 ? "obra" : "obras"}{books.length !== allBooks.length && ` de ${allBooks.length}`}</p></div>
+        <a href="#guia" className="editorial-action">Guia de leitura</a>
+      </header>
+      <p className="my-5 font-ui text-xs leading-relaxed text-ink/80 sm:text-sm">Preços à vista. Frete e disponibilidade na loja. Última conferência: <time dateTime={commerce.lastChecked} className="tabular">{lastChecked}</time>.</p>
+      <div className="mb-7 grid items-end gap-4 sm:grid-cols-[1fr_auto]">
+        <div><label htmlFor="catalog-search" className="mb-2 block font-ui text-sm font-semibold">Buscar no catálogo</label><div className="flex items-center gap-3 border border-slate bg-warm-white px-3"><Search size={18} aria-hidden="true" className="shrink-0 text-slate" /><input id="catalog-search" type="search" value={query} onChange={e => update("q", e.target.value)} placeholder="Título, autor ou ISBN" className="min-h-12 min-w-0 w-full bg-transparent font-ui text-base text-ink" /></div></div>
+        <div><label htmlFor="catalog-sort" className="mb-2 flex items-center gap-2 font-ui text-sm font-semibold"><SlidersHorizontal size={16} aria-hidden="true" />Ordenar por</label><select id="catalog-sort" value={sort} onChange={e => update("ordem", e.target.value)} className="min-h-12 w-full border border-slate bg-warm-white px-3 font-ui text-sm"><option value="editorial">Editorial</option><option value="titulo">Título</option><option value="preco">Menor preço</option></select></div>
+        {availableThemes().length > 0 && <div role="group" aria-label="Filtrar por tema" className="flex flex-wrap gap-2 sm:col-span-2"><button aria-pressed={!theme} className="editorial-action" onClick={() => update("tema", "")}>Todos os temas</button>{availableThemes().map(item => <button key={item} aria-pressed={theme === item} onClick={() => update("tema", item)} className="editorial-action">{item}</button>)}</div>}
+        {(query || theme || sort !== "editorial") && <button className="editorial-action justify-self-start" onClick={clear}>Limpar filtros</button>}
       </div>
-    </section>
-  );
-};
-
-export default CatalogSection;
+      {books.length ? <ul aria-label="Obras do catálogo" className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">{books.map(book => <BookCard key={book.id} book={book} />)}</ul> : <div className="border-y border-rule py-12 text-center"><h3 className="font-display text-2xl">Nenhuma obra encontrada</h3><p className="my-3 font-body">Tente outro título, autoria ou ISBN.</p><button onClick={clear} className="editorial-action">Limpar busca</button></div>}
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-rule py-5"><p className="font-body text-sm">O Livro da Vida: conheça as duas versões.</p><Comparison /></div>
+    </div>
+  </section>;
+}

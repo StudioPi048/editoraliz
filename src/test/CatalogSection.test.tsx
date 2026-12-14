@@ -1,5 +1,8 @@
-import { render, screen, within } from "@testing-library/react";
+import { render as baseRender, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+
+import { MemoryRouter } from "react-router-dom";
+const render = (ui: React.ReactNode) => baseRender(<MemoryRouter>{ui}</MemoryRouter>);
 
 import CatalogSection from "@/components/CatalogSection";
 
@@ -42,7 +45,7 @@ describe("CatalogSection", () => {
 
   it("gives every card a unique accessible link label naming title and store", () => {
     render(<CatalogSection />);
-    const labels = cards().map((item) => within(item).getByRole("link").getAttribute("aria-label"));
+    const labels = cards().map((item) => within(item).getByRole("link", { name: /^Comprar na/ }).getAttribute("aria-label"));
     expect(new Set(labels).size).toBe(14);
     labels.forEach((label, i) => expect(label).toContain(titles[i]));
   });
@@ -52,14 +55,15 @@ describe("CatalogSection", () => {
     cards().forEach((item, i) => expect(norm(item.textContent)).toContain(`R$ ${prices[i]}`));
   });
 
-  it("sends 12 books to Um Livro and exactly 2 to Hotmart, one link each", () => {
+  it("sends 12 books to Um Livro and exactly 2 to Hotmart, two distinct actions per book", () => {
     render(<CatalogSection />);
     let um = 0;
     cards().forEach((item, i) => {
       const links = within(item).getAllByRole("link");
-      expect(links).toHaveLength(1);
-      const href = links[0].getAttribute("href")!;
-      const label = links[0].getAttribute("aria-label")!;
+      expect(links).toHaveLength(2);
+      expect(links[0]).toHaveAttribute("href", expect.stringMatching(/^\/livros\//));
+      const href = links[1].getAttribute("href")!;
+      const label = links[1].getAttribute("aria-label")!;
       if (titles[i] in hotmart) {
         expect(href).toBe(hotmart[titles[i] as keyof typeof hotmart]);
         expect(label).toMatch(/^Comprar na Hotmart: /);
@@ -74,7 +78,7 @@ describe("CatalogSection", () => {
 
   it("has no Hotmart shortcut for O Código Sagrado dos Dentes", () => {
     const { container } = render(<CatalogSection />);
-    const link = screen.getByRole("link", { name: /O Código Sagrado dos Dentes/ });
+    const link = screen.getByRole("link", { name: /^Comprar na Um Livro: O Código Sagrado dos Dentes/ });
     expect(link.getAttribute("href")).toContain("loja.umlivro.com.br");
     expect(container.querySelector('a[href*="X106406130U"]')).toBeNull();
   });
@@ -82,7 +86,7 @@ describe("CatalogSection", () => {
   it("announces each card's price on focus via aria-describedby", () => {
     render(<CatalogSection />);
     cards().forEach((item, i) => {
-      const id = within(item).getByRole("link").getAttribute("aria-describedby")!;
+      const id = within(item).getByRole("link", { name: /^Comprar na/ }).getAttribute("aria-describedby")!;
       expect(norm(document.getElementById(id)!.textContent)).toBe(`R$ ${prices[i]}`);
     });
   });
@@ -96,7 +100,7 @@ describe("CatalogSection", () => {
   it("never labels a Hotmart URL as another store", () => {
     render(<CatalogSection />);
     cards().forEach((item) => {
-      const link = within(item).getByRole("link");
+      const link = within(item).getByRole("link", { name: /^Comprar na/ });
       const href = link.getAttribute("href") ?? "";
       if (href.includes("hotmart.com")) expect(link.getAttribute("aria-label")).toMatch(/^Comprar na Hotmart/);
     });

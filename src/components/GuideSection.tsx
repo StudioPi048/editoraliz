@@ -1,38 +1,21 @@
-const guides = [
-  { question: "Quero me entender melhor", answer: "O Caminho é Individual, a Caminhada é Coletiva", target: "caminho-individual" },
-  { question: "Quero entender minha família", answer: "O Livro da Vida", target: "livro-da-vida-colorido" },
-  { question: "Quero aprofundar de verdade", answer: "Manual da Psicogenealogia", target: "manual-psicogenealogia" },
-];
+import { useRef, useState } from "react";
+import { BookOpen, ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { allBooks } from "@/data/catalog";
+import { guideInterests, guideSuggestions } from "@/lib/catalog-search";
 
-const GuideSection = () => {
-  return (
-    <section id="guia" aria-labelledby="guia-titulo" className="scroll-anchor bg-warm-white border-t border-rule">
-      <div className="mx-auto max-w-[1240px] px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-        <p className="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-slate">Guia rápido</p>
-        <h2 id="guia-titulo" className="mt-3 font-display text-3xl font-bold text-ink md:text-4xl">
-          Não sabe por onde começar?
-        </h2>
-        <ul className="mt-8 grid border-t border-ink md:grid-cols-3">
-          {guides.map((g) => (
-            <li key={g.target} className="border-b border-rule md:border-b-0 md:border-r md:last:border-r-0">
-              <a
-                href={`#livro-${g.target}`}
-                className="group flex h-full items-start justify-between gap-4 py-6 md:px-6 md:first:pl-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate"
-              >
-                <span>
-                  <span className="block font-body text-sm text-ink/70">{g.question}</span>
-                  <span className="mt-1 block font-display text-xl font-semibold leading-snug text-ink group-hover:text-slate">
-                    {g.answer}
-                  </span>
-                </span>
-                <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-6 h-4 w-4 shrink-0 text-slate" fill="none" stroke="currentColor" strokeWidth="1.25"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-};
-
-export default GuideSection;
+export default function GuideSection() {
+  const [step, setStep] = useState(0), [interest, setInterest] = useState(0), [preference, setPreference] = useState("explorar");
+  const title = useRef<HTMLHeadingElement>(null);
+  const move = (next: number) => { setStep(next); requestAnimationFrame(() => title.current?.focus()); };
+  const suggestions = guideSuggestions(interest, preference);
+  return <section id="guia" aria-labelledby="guia-titulo" className="scroll-anchor border-t border-rule bg-warm-white"><div className="editorial-container py-14 md:py-20">
+    <p className="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-slate">Guia de leitura · opcional</p>
+    <h2 id="guia-titulo" ref={title} tabIndex={-1} className="mt-3 font-display text-3xl font-bold md:text-4xl">{step === 0 ? "Por onde você quer começar?" : step === 1 ? "Como prefere explorar?" : "Seu ponto de partida"}</h2>
+    <p className="mt-3 max-w-2xl font-body text-sm leading-relaxed">Escolha um interesse e uma preferência. As indicações partem dos títulos do catálogo, não de uma avaliação clínica. Suas respostas não são guardadas.</p>
+    {step === 0 && <div role="group" aria-label="Interesse de leitura" className="mt-8 grid gap-4 md:grid-cols-3">{guideInterests.map((choice, i) => <button key={choice.id} aria-pressed={interest === i} onClick={() => setInterest(i)} className={`flex items-center gap-4 border p-4 text-left ${interest === i ? "border-slate bg-paper" : "border-rule"}`}><img src={allBooks.find(book => book.id === choice.id)?.image} alt="" loading="lazy" className="aspect-[3/4] w-16 object-contain" /><span><BookOpen size={18} aria-hidden="true" className="mb-2 text-slate" /><span className="font-display text-xl font-semibold">{choice.label}</span></span></button>)}</div>}
+    {step === 1 && <div role="group" aria-label="Preferência de leitura" className="mt-8 flex flex-wrap gap-3">{[{ id: "explorar", label: "Explorar um título" }, { id: "comparar", label: "Comparar possibilidades" }].map(choice => <button key={choice.id} aria-pressed={preference === choice.id} onClick={() => setPreference(choice.id)} className="editorial-action">{choice.label}</button>)}</div>}
+    {step === 2 && <ul className="mt-8 grid gap-4 md:grid-cols-2">{suggestions.map((book, i) => <li key={book.id} className="border-t border-rule py-5"><Link to={`/#livro-${book.id}`} className="flex items-center gap-4"><img src={book.image} alt="" loading="lazy" className="aspect-[3/4] w-20 object-contain" /><span><span className="block font-display text-xl font-semibold">{book.title}</span><span className="mt-2 block font-body text-sm">{interest === 1 ? "Uma versão de O Livro da Vida para conhecer e comparar." : i === 0 ? `Ponto de partida do guia para ${guideInterests[interest].label.toLocaleLowerCase("pt-BR")}.` : "Outra possibilidade de leitura no catálogo."}</span></span><ArrowUpRight size={18} className="shrink-0" aria-hidden="true" /></Link></li>)}</ul>}
+    <div className="mt-7 flex flex-wrap gap-3">{step > 0 && <button className="editorial-action" onClick={() => move(step - 1)}><ArrowLeft size={16} aria-hidden="true" />Voltar</button>}{step < 2 && <><button className="editorial-action bg-slate text-warm-white" onClick={() => move(step + 1)}>Avançar</button><button className="editorial-action" onClick={() => move(2)}>Pular</button></>}{step === 2 && <button className="editorial-action" onClick={() => { setInterest(0); setPreference("explorar"); move(0); }}>Recomeçar</button>}<a href="#catalogo" className="editorial-action">Explorar catálogo</a></div>
+  </div></section>;
+}

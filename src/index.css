@@ -124,3 +124,12 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+@layer components {
+  .editorial-container { @apply mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8; }
+  .editorial-action { @apply inline-flex min-h-11 max-w-full items-center justify-center gap-2 border border-slate px-3 py-2 font-ui text-sm font-semibold leading-snug; }
+}
+@layer base {
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid hsl(var(--ed-slate)); outline-offset: 3px; }
+  button[aria-pressed="true"] { background: hsl(var(--ed-lavender)); color: hsl(var(--ed-ink)); }
+}
