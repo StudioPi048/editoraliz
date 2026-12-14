@@ -79,7 +79,7 @@ describe("Bookstore interactions", () => {
     const trigger = screen.getByRole("button", { name: "Comparar O Livro da Vida" });
     fireEvent.click(trigger);
     const dialog = screen.getByRole("dialog", { name: "Compare as duas versões" });
-    expect(dialog).toHaveAccessibleDescription(/O Livro da Vida: P&B e colorido/);
+    expect(dialog).toHaveAccessibleDescription(/Compare O Livro da Vida em preto e branco e colorido/);
     expect(within(dialog).getByRole("link", { name: "Comprar na Hotmart: O Livro da Vida (P&B)" })).toHaveAttribute("href", allBooks.find(book => book.id === "livro-da-vida-pb")!.link);
     expect(within(dialog).getByRole("link", { name: "Comprar na Um Livro: O Livro da Vida (Colorido)" })).toHaveAttribute("href", allBooks.find(book => book.id === "livro-da-vida-colorido")!.link);
     const pb = within(dialog).getByRole("heading", { name: "O Livro da Vida (P&B)" }).parentElement!;

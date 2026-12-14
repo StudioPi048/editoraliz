@@ -32,7 +32,7 @@ export default function CatalogSection() {
         {(query || theme || format || sort !== "editorial") && <button className="editorial-action justify-self-start" onClick={clear}>Limpar filtros</button>}
       </div>
       {books.length ? <ul aria-label="Obras do catálogo" className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">{books.map(book => <BookCard key={book.id} book={book} />)}</ul> : <div className="border-y border-rule py-12 text-center"><h3 className="font-display text-2xl">Nenhuma obra encontrada</h3><p className="my-3 font-body">Tente “Claudia”, “Ninete”, “P&B” ou um ISBN do catálogo.</p><button onClick={clear} className="editorial-action">Limpar busca</button></div>}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-rule py-5"><p className="font-body text-sm">O Livro da Vida: conheça as duas versões.</p><Comparison /></div>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-rule py-5"><p className="font-body text-sm">Conheça as duas versões de O Livro da Vida.</p><Comparison /></div>
     </div>
   </section>;
 }

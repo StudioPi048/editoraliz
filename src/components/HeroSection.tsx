@@ -3,7 +3,7 @@ import { useCatalogNavigation } from "@/hooks/use-catalog-navigation";
 import { catalogAnchor } from "@/lib/catalog-navigation";
 import scene from "@/assets/mesa-editorial.webp.asset.json";
 import sceneMobile from "@/assets/mesa-editorial-mobile.webp.asset.json";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import vladimir from "@/assets/vladimir-e-a-tabua-de-esmeralda.jpg.asset.json";
 import irmaClecy from "@/assets/irma-clecy-a-mae-dos-migrantes.jpg.asset.json";
 
@@ -30,7 +30,7 @@ const HeroSection = () => {
               className="inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3.5 text-sm font-semibold text-warm-white transition-colors hover:bg-slate hover:border-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate"
             >
               Explorar catálogo
-              <ArrowUpRight size={16} aria-hidden="true" />
+              <ArrowDown size={16} aria-hidden="true" />
             </Link>
             <Link
               to={catalogAnchor(location.search, "#guia")}
