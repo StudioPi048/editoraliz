@@ -93,8 +93,10 @@ describe("CatalogSection", () => {
 
   it("shows the price note with the last check date", () => {
     render(<CatalogSection />);
-    expect(screen.getByText(/Preços à vista\. Frete e disponibilidade na loja\./)).toBeInTheDocument();
-    expect(screen.getByText("14/12/2026")).toBeInTheDocument();
+    const note = screen.getByText(/Preços à vista\. Última conferência:/);
+    expect(note.textContent).toBe("Preços à vista. Última conferência: 14/12/2026.");
+    expect(note.querySelector("time")).toHaveTextContent("14/12/2026");
+    expect(screen.queryByText(/Frete e disponibilidade na loja/)).not.toBeInTheDocument();
   });
 
   it("never labels a Hotmart URL as another store", () => {
