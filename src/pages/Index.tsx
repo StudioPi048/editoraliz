@@ -3,23 +3,30 @@ import HeroSection from "@/components/HeroSection";
 import CatalogSection from "@/components/CatalogSection";
 import GuideSection from "@/components/GuideSection";
 import EditorialSections from "@/components/EditorialSections";
-import { useEffect } from "react";
-import { useLocation, useNavigationType } from "react-router-dom";
-import { catalogReturn } from "@/components/BookCard";
+import { useLayoutEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
+import { readCatalogOrigin, type CatalogOrigin } from "@/lib/catalog-navigation";
 import Footer from "@/components/Footer";
 
 const Index = () => {
-  const location = useLocation(), navigation = useNavigationType();
-  useEffect(() => {
-    if (navigation === "POP" && catalogReturn.url === `${location.pathname}${location.search}#catalogo`) {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: catalogReturn.scrollY, behavior: "instant" });
-        document.getElementById(`detalhes-${catalogReturn.id}`)?.focus({ preventScroll: true });
+  const location = useLocation();
+  const previous = useRef<{ hash: string; search: string }>();
+  useLayoutEffect(() => {
+    const restore = (location.state as { catalogRestore?: CatalogOrigin } | null)?.catalogRestore;
+    const valid = readCatalogOrigin({ catalogOrigin: restore });
+    if (valid) {
+      const frame = requestAnimationFrame(() => {
+        document.getElementById(valid.focusId)?.focus({ preventScroll: true });
+        window.scrollTo({ top: valid.scrollY, behavior: "instant" });
       });
-    } else if (location.hash) {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      previous.current = { hash: location.hash, search: location.search };
+      return () => cancelAnimationFrame(frame);
     }
-  }, [location, navigation]);
+    if (!previous.current || previous.current.hash !== location.hash) {
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    }
+    previous.current = { hash: location.hash, search: location.search };
+  }, [location]);
   return (
     <main className="bg-paper text-ink">
       <Navbar />

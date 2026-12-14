@@ -2,12 +2,13 @@ import { allBooks, type Book } from "@/data/catalog";
 import { editorial, themeLabels } from "@/data/editorial";
 
 export const normalizeSearch = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").replace(/p\s*&\s*b/g, "pb").replace(/[^a-z0-9]+/g, " ").trim();
-export function selectBooks(query: string, theme: string, sort: string): Book[] {
+export function selectBooks(query: string, theme: string, sort: string, format = ""): Book[] {
   const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
   const result = allBooks.filter(book => {
     const metadata = editorial[book.id];
     const searchable = normalizeSearch(`${book.title} ${metadata?.author ?? ""} ${metadata?.editor ?? ""} ${metadata?.illustrator ?? ""} ${metadata?.publisher ?? ""} ${(metadata?.themes ?? []).map(theme => themeLabels[theme]).join(" ")} ${book.isbn ?? ""} ${book.id === "livro-da-vida-pb" ? "P&B preto e branco pb" : ""}`);
-    return terms.every(term => searchable.includes(term)) && (!theme || metadata?.themes?.includes(theme));
+    const kind = metadata?.format?.toLocaleLowerCase("pt-BR").includes("baralho") ? "baralho" : "livro";
+    return terms.every(term => searchable.includes(term)) && (!theme || metadata?.themes?.includes(theme)) && (!format || format === kind);
   });
   if (sort === "titulo") result.sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
   if (sort === "preco") result.sort((a, b) => a.priceCents - b.priceCents);

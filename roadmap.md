@@ -1,6 +1,6 @@
 # Trabalho atual
 
-- [x] Integrar fichas e taxonomia verificadas.
-- [x] Integrar as cinco mídias, guia e seleções.
-- [x] Ampliar imagem das Cartas e revisar comparação.
-- [x] Testes, compilação e revisão desktop/mobile.
+- [x] Corrigir URL compartilhável, histórico e filtro de formato.
+- [x] Retorno persistente, foco e comparação entre fichas.
+- [x] Completar e restaurar metadados das fichas.
+- [x] Regressões e revisão em 320/390 px e desktop.

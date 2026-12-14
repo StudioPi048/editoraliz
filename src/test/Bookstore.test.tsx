@@ -65,7 +65,7 @@ describe("Bookstore interactions", () => {
     render(<MemoryRouter initialEntries={["/?q=clecy"]}><Routes><Route path="/" element={<CatalogSection />} /><Route path="/livros/:id" element={<BookDetail />} /></Routes></MemoryRouter>);
     fireEvent.click(screen.getByRole("link", { name: /^Ver detalhes: Irmã Clecy: A mãe dos migrantes$/ }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Irmã Clecy: A mãe dos migrantes");
-    fireEvent.click(screen.getByRole("button", { name: "Voltar ao catálogo" }));
+    fireEvent.click(screen.getByRole("link", { name: "Voltar ao catálogo" }));
     expect(screen.getByRole("searchbox")).toHaveValue("clecy");
     expect(screen.getByRole("list", { name: "Obras do catálogo" }).children).toHaveLength(1);
   });
