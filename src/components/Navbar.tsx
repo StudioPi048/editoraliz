@@ -23,6 +23,11 @@ const Navbar = () => {
             </Link>
           </li>
         ))}
+        <li>
+          <a href="https://academializ.com.br/#ecossistema" className={`text-slate hover:text-ink underline-offset-4 hover:underline ${focus}`}>
+            Voltar ao Instituto LIZ
+          </a>
+        </li>
       </ul>
     </div>
   </nav>

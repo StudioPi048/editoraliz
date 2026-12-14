@@ -20,6 +20,9 @@ const Footer = () => {
               {l.label}
             </Link>
           ))}
+          <a href="https://academializ.com.br/#ecossistema" className="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate">
+            Voltar ao Instituto LIZ
+          </a>
         </nav>
       </div>
     </footer>
