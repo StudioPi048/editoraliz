@@ -36,7 +36,7 @@ describe("Local catalogue rules", () => {
   });
   it("keeps editorial order and orders by numerical price", () => {
     expect(selectBooks("", "", "editorial").map(book => book.id)).toEqual(allBooks.map(book => book.id));
-    expect(selectBooks("", "", "preco").slice(0, 3).map(book => book.priceCents)).toEqual([4500, 4990, 5501]);
+    expect(selectBooks("", "", "preco").slice(0, 3).map(book => book.priceCents)).toEqual([4500, 4990, 5990]);
     expect(selectBooks("", "", "titulo").map(book => book.title)).toEqual(allBooks.map(book => book.title).sort((a,b) => a.localeCompare(b,"pt-BR")));
   });
   it("offers verified family reading paths", () => {

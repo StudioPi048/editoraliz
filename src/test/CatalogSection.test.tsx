@@ -23,7 +23,7 @@ const titles = [
   "Manual da Psicogenealogia",
 ];
 
-const prices = ["45,00","49,90","135,00","85,00","65,00","59,90","110,00","130,00","55,01","123,00","145,00","223,00","165,00","230,00"];
+const prices = ["45,00","49,90","135,00","85,00","65,00","59,90","110,00","130,00","79,90","123,00","145,00","223,00","165,00","230,00"];
 const hotmart = {
   "O Livro da Vida (P&B)": "https://hotmart.com/pt-br/marketplace/produtos/o-livro-da-vida-preto-e-branco/I97168064N",
   "Cartas Alfabeto do Divino": "https://go.hotmart.com/W97168120J",
