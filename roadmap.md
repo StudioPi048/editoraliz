@@ -1,6 +1,6 @@
 # Trabalho atual
 
-- [x] Inventário estável, busca e filtros locais.
-- [x] Fichas, retorno, compartilhamento e comparação.
-- [x] Guia, FAQ e apresentação editorial.
-- [x] Testes e revisão móvel/desktop.
+- [x] Integrar fichas e taxonomia verificadas.
+- [x] Integrar as cinco mídias, guia e seleções.
+- [x] Ampliar imagem das Cartas e revisar comparação.
+- [x] Testes, compilação e revisão desktop/mobile.

@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { themeLabels } from "@/data/editorial";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { allBooks, lastChecked } from "@/data/catalog";
 import commerce from "@/data/commerce.json";
@@ -23,7 +24,7 @@ export default function CatalogSection() {
       <div className="mb-7 grid items-end gap-4 sm:grid-cols-[1fr_auto]">
         <div><label htmlFor="catalog-search" className="mb-2 block font-ui text-sm font-semibold">Buscar no catálogo</label><div className="flex items-center gap-3 border border-slate bg-warm-white px-3"><Search size={18} aria-hidden="true" className="shrink-0 text-slate" /><input id="catalog-search" type="search" value={query} onChange={e => update("q", e.target.value)} placeholder="Título, autor ou ISBN" className="min-h-12 min-w-0 w-full bg-transparent font-ui text-base text-ink" /></div></div>
         <div><label htmlFor="catalog-sort" className="mb-2 flex items-center gap-2 font-ui text-sm font-semibold"><SlidersHorizontal size={16} aria-hidden="true" />Ordenar por</label><select id="catalog-sort" value={sort} onChange={e => update("ordem", e.target.value)} className="min-h-12 w-full border border-slate bg-warm-white px-3 font-ui text-sm"><option value="editorial">Editorial</option><option value="titulo">Título</option><option value="preco">Menor preço</option></select></div>
-        {availableThemes().length > 0 && <div role="group" aria-label="Filtrar por tema" className="flex flex-wrap gap-2 sm:col-span-2"><button aria-pressed={!theme} className="editorial-action" onClick={() => update("tema", "")}>Todos os temas</button>{availableThemes().map(item => <button key={item} aria-pressed={theme === item} onClick={() => update("tema", item)} className="editorial-action">{item}</button>)}</div>}
+        {availableThemes().length > 0 && <div role="group" aria-label="Filtrar por tema" className="flex flex-wrap gap-2 sm:col-span-2"><button aria-pressed={!theme} className="editorial-action" onClick={() => update("tema", "")}>Todos os temas</button>{availableThemes().map(item => <button key={item} aria-pressed={theme === item} onClick={() => update("tema", item)} className="editorial-action">{themeLabels[item]}</button>)}</div>}
         {(query || theme || sort !== "editorial") && <button className="editorial-action justify-self-start" onClick={clear}>Limpar filtros</button>}
       </div>
       {books.length ? <ul aria-label="Obras do catálogo" className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">{books.map(book => <BookCard key={book.id} book={book} />)}</ul> : <div className="border-y border-rule py-12 text-center"><h3 className="font-display text-2xl">Nenhuma obra encontrada</h3><p className="my-3 font-body">Tente outro título, autoria ou ISBN.</p><button onClick={clear} className="editorial-action">Limpar busca</button></div>}

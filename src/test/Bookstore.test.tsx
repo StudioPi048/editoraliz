@@ -1,11 +1,12 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { selectBooks, guideSuggestions } from "@/lib/catalog-search";
+import { selectBooks, guideSuggestions, relatedBooks } from "@/lib/catalog-search";
 import { allBooks } from "@/data/catalog";
 import { editorial } from "@/data/editorial";
 import CatalogSection from "@/components/CatalogSection";
 import Comparison from "@/components/Comparison";
+import ProductImageDialog from "@/components/ProductImageDialog";
 import BookDetail from "@/pages/BookDetail";
 
 describe("Local catalogue rules", () => {
@@ -17,22 +18,38 @@ describe("Local catalogue rules", () => {
     expect(selectBooks("9786597601332", "", "editorial")[0].id).toBe("irma-clecy");
     expect(selectBooks("P&B", "", "editorial").map(book => book.id)).toEqual(["livro-da-vida-pb"]);
   });
-  it("searches only available authors and themes", () => {
-    editorial["irma-clecy"] = { author: "Autoria de teste", themes: ["Tema de teste"] };
-    try { expect(selectBooks("teste autoria", "Tema de teste", "editorial").map(book => book.id)).toEqual(["irma-clecy"]); }
-    finally { delete editorial["irma-clecy"]; }
+  it("finds verified authors, theme names and all twelve ISBNs", () => {
+    expect(selectBooks("Claudia", "", "editorial")[0].id).toBe("vladimir-tabua-esmeralda");
+    expect(selectBooks("Ninete", "", "editorial")[0].id).toBe("ato-simbolico");
+    const physical = allBooks.filter(book => book.isbn);
+    expect(physical).toHaveLength(12);
+    physical.forEach(book => expect(selectBooks(book.isbn!, "", "editorial").map(item => item.id)).toEqual([book.id]));
+    expect(selectBooks("memoria familia", "", "editorial").length).toBeGreaterThan(1);
+    expect(selectBooks("", "relacoes-trabalho", "editorial").map(book => book.id)).toEqual(["caminho-individual", "tecendo-vida-organizacoes"]);
+  });
+  it("omits disputed pages and assigns affinity only through shared themes", () => {
+    expect(editorial["codigo-sagrado-dentes"].pages).toBeUndefined();
+    expect(editorial["tecendo-vida-crianca"].pages).toBeUndefined();
+    expect(editorial["livro-da-vida-pb"].pages).toBeUndefined();
+    expect(editorial["livro-da-vida-colorido"].pages).toBe(168);
+    expect(relatedBooks("ato-simbolico").map(item => ({ id: item.book.id, shared: item.shared }))).toEqual([{ id: "codigo-sagrado-dentes", shared: ["psicogenealogia", "espiritualidade"] }, { id: "fe-com-le", shared: ["espiritualidade"] }]);
   });
   it("keeps editorial order and orders by numerical price", () => {
     expect(selectBooks("", "", "editorial").map(book => book.id)).toEqual(allBooks.map(book => book.id));
     expect(selectBooks("", "", "preco").slice(0, 3).map(book => book.priceCents)).toEqual([4500, 4990, 5501]);
     expect(selectBooks("", "", "titulo").map(book => book.title)).toEqual(allBooks.map(book => book.title).sort((a,b) => a.localeCompare(b,"pt-BR")));
   });
-  it("prefers the colored edition as family guide starting point", () => {
-    expect(guideSuggestions(1, "explorar")[0].id).toBe("livro-da-vida-colorido");
+  it("offers verified family reading paths", () => {
+    expect(guideSuggestions(0, "memorias").map(book => book.id)).toEqual(["livro-da-vida-colorido", "livro-da-vida-pb", "irma-clecy"]);
+    expect(guideSuggestions(0, "geracoes").map(book => book.id)).toEqual(["tecendo-vida-crianca", "sentido-gestacional", "livro-da-vida-colorido"]);
+    expect(guideSuggestions(0, "trajetoria")[0].id).toBe("irma-clecy");
   });
-  it("uses the second preference to change the guide starting point", () => {
-    expect(guideSuggestions(0, "comparar")[0].id).toBe("vladimir-tabua-esmeralda");
-    expect(guideSuggestions(2, "comparar")[0].id).toBe("ato-simbolico");
+  it("distinguishes real life, fiction and topic preferences", () => {
+    expect(guideSuggestions(1, "reais").map(book => book.id)).toEqual(["irma-clecy", "caminho-individual"]);
+    expect(guideSuggestions(1, "ficcao")[0].id).toBe("vladimir-tabua-esmeralda");
+    expect(guideSuggestions(2, "psicogenealogia")[0].id).toBe("manual-psicogenealogia");
+    expect(guideSuggestions(2, "espiritualidade")[0].id).toBe("ato-simbolico");
+    expect(guideSuggestions(2, "nomes")[0].id).toBe("raizes-do-nome");
   });
 });
 
@@ -65,7 +82,23 @@ describe("Bookstore interactions", () => {
     expect(dialog).toHaveAccessibleDescription(/O Livro da Vida: P&B e colorido/);
     expect(within(dialog).getByRole("link", { name: "Comprar na Hotmart: O Livro da Vida (P&B)" })).toHaveAttribute("href", allBooks.find(book => book.id === "livro-da-vida-pb")!.link);
     expect(within(dialog).getByRole("link", { name: "Comprar na Um Livro: O Livro da Vida (Colorido)" })).toHaveAttribute("href", allBooks.find(book => book.id === "livro-da-vida-colorido")!.link);
+    const pb = within(dialog).getByRole("heading", { name: "O Livro da Vida (P&B)" }).parentElement!;
+    const color = within(dialog).getByRole("heading", { name: "O Livro da Vida (Colorido)" }).parentElement!;
+    expect(within(pb).queryByText("Páginas")).not.toBeInTheDocument();
+    expect(within(pb).getByText("Livro físico")).toBeInTheDocument();
+    expect(within(color).getByText("168")).toBeInTheDocument();
+    expect(within(color).getByText("Capa comum")).toBeInTheDocument();
     fireEvent.keyDown(dialog, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
+  it("opens the promotional image without claiming an interior preview", () => {
+    render(<ProductImageDialog image="/test-image.webp" title="Cartas Alfabeto do Divino" />);
+    fireEvent.click(screen.getByRole("button", { name: "Ampliar imagem do produto" }));
+    const dialog = screen.getByRole("dialog", { name: "Imagem do produto" });
+    expect(dialog).toHaveAccessibleDescription(/Não é uma prévia do conteúdo interno/);
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/test-image.webp");
+    fireEvent.keyDown(dialog, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
 });

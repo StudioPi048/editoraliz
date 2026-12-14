@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
+import scene from "@/assets/mesa-editorial.webp.asset.json";
+import sceneMobile from "@/assets/mesa-editorial-mobile.webp.asset.json";
 import { ArrowUpRight } from "lucide-react";
 import vladimir from "@/assets/vladimir-e-a-tabua-de-esmeralda.jpg.asset.json";
 import irmaClecy from "@/assets/irma-clecy-a-mae-dos-migrantes.jpg.asset.json";
 
-const HeroSection = ({ sceneImage }: { sceneImage?: string }) => {
+const HeroSection = () => {
   return (
     <section aria-labelledby="hero-titulo" className="bg-paper">
       <div className="mx-auto grid max-w-[1240px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[0.48fr_0.52fr] md:items-center md:gap-10 md:py-14 lg:gap-10 lg:px-8">
@@ -36,18 +38,18 @@ const HeroSection = ({ sceneImage }: { sceneImage?: string }) => {
         </div>
 
         <div className="mx-auto w-full max-w-[420px] md:max-w-none">
-          <div className="relative aspect-[4/5] overflow-hidden bg-slate sm:aspect-[4/5]">
-            {sceneImage && <img src={sceneImage} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+          <div className="relative aspect-square overflow-hidden bg-slate">
+            <picture><source media="(max-width: 767px)" srcSet={sceneMobile.url} /><img src={scene.url} alt="" width={1280} height={1280} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" /></picture>
             {/* structural rules */}
-            <div aria-hidden="true" className="absolute inset-4 border border-print-lavender/25" />
-            <div aria-hidden="true" className="absolute inset-x-4 bottom-[14%] h-px bg-print-lavender/25" />
-            <Link to="/livros/vladimir-tabua-esmeralda" aria-label="Ver detalhes: Vladimir e a Tábua de Esmeralda" className="absolute left-[9%] top-[9%] w-[51%] -rotate-[4deg]">
-              <img src={vladimir.url} alt="Capa de Vladimir e a Tábua de Esmeralda" className="w-full border border-ink/30 shadow-[6px_8px_0_hsl(var(--ed-ink)/0.35)]" />
+            <div aria-hidden="true" className="absolute inset-4 border border-ink/15" />
+            <div aria-hidden="true" className="absolute inset-x-4 bottom-[14%] h-px bg-ink/15" />
+            <Link to="/livros/vladimir-tabua-esmeralda" aria-label="Ver detalhes: Vladimir e a Tábua de Esmeralda" className="absolute left-[9%] top-[8%] w-[46%] -rotate-[4deg]">
+              <img src={vladimir.url} alt="Capa de Vladimir e a Tábua de Esmeralda" className="w-full border border-ink/30 shadow-[3px_4px_5px_hsl(var(--ed-ink)/0.35)]" />
             </Link>
-            <Link to="/livros/irma-clecy" aria-label="Ver detalhes: Irmã Clecy: A mãe dos migrantes" className="absolute right-[9%] top-[23%] w-[51%] rotate-[3deg]">
-              <img src={irmaClecy.url} alt="Capa de Irmã Clecy: A mãe dos migrantes" className="w-full border border-ink/30 shadow-[6px_8px_0_hsl(var(--ed-ink)/0.35)]" />
+            <Link to="/livros/irma-clecy" aria-label="Ver detalhes: Irmã Clecy: A mãe dos migrantes" className="absolute right-[9%] top-[20%] w-[46%] rotate-[3deg]">
+              <img src={irmaClecy.url} alt="Capa de Irmã Clecy: A mãe dos migrantes" className="w-full border border-ink/30 shadow-[3px_4px_5px_hsl(var(--ed-ink)/0.35)]" />
             </Link>
-            <p className="absolute inset-x-6 bottom-5 font-ui text-xs leading-relaxed text-warm-white">Vladimir e a Tábua de Esmeralda<br />Irmã Clecy: A mãe dos migrantes</p>
+            <p className="absolute inset-x-4 bottom-2 bg-paper/95 p-1.5 font-ui text-[10px] leading-relaxed text-ink sm:inset-x-6 sm:bottom-4 sm:p-2 sm:text-xs">Vladimir e a Tábua de Esmeralda<br />Irmã Clecy: A mãe dos migrantes</p>
           </div>
         </div>
       </div>
