@@ -1,3 +1,4 @@
+import { bookPath } from "@/lib/book-sharing";
 import { useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useCatalogNavigation } from "@/hooks/use-catalog-navigation";
@@ -24,7 +25,7 @@ export default function Comparison({ label = "Comparar O Livro da Vida", focusId
         <h3 className="my-4 font-display text-lg font-semibold">{book.title}</h3>
         <dl className="space-y-2 font-ui text-sm"><div><dt className="text-slate">Versão</dt><dd>{book.id.endsWith("pb") ? "P&B" : "Colorido"}</dd></div>{book.isbn && <div><dt className="text-slate">ISBN</dt><dd>{book.isbn}</dd></div>}{editorial[book.id]?.format && <div><dt>Formato</dt><dd>{editorial[book.id].format}</dd></div>}{editorial[book.id]?.pages && <div><dt>Páginas</dt><dd>{editorial[book.id].pages}</dd></div>}<div><dt className="text-slate">Preço à vista</dt><dd className="tabular font-semibold">{book.price}</dd></div><div><dt className="text-slate">Loja</dt><dd>{merchantFor(book.link)}</dd></div></dl>
         <a className="editorial-action mt-4" href={book.link} target="_blank" rel="noopener noreferrer" aria-label={`${ctaLabelFor(book)}: ${book.title}`}>{ctaLabelFor(book)}</a>
-        <Link onClick={event => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { leaving.current = true; setOpen(false); } openBook(event, book.id, triggerId, snapshot); }} className="block py-3 font-ui text-sm underline" to={`/livros/${book.id}`}>Ver ficha de {book.title}</Link>
+        <Link onClick={event => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { leaving.current = true; setOpen(false); } openBook(event, book.id, triggerId, snapshot); }} className="block py-3 font-ui text-sm underline" to={bookPath(book.id)}>Ver ficha de {book.title}</Link>
       </div>)}</div>
       <Dialog.Close className="editorial-action mt-5">Voltar à leitura</Dialog.Close><Dialog.Close aria-label="Fechar comparação" className="absolute right-4 top-4 p-2"><X size={20} /></Dialog.Close>
     </Dialog.Content></Dialog.Portal>

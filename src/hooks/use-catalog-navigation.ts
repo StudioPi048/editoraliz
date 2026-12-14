@@ -1,3 +1,4 @@
+import { bookPath } from "@/lib/book-sharing";
 import { type MouseEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { readCatalogOrigin, type CatalogOrigin } from "@/lib/catalog-navigation";
@@ -17,7 +18,7 @@ export function useCatalogNavigation() {
       // Persist the source entry for native Back, without adding another history entry.
       window.history.replaceState({ ...window.history.state, usr: { ...location.state, catalogRestore: origin } }, "");
     }
-    navigate(`/livros/${id}`, { state: origin ? { catalogOrigin: origin } : null });
+    navigate(bookPath(id), { state: origin ? { catalogOrigin: origin } : null });
   };
   return { openBook, origin: inherited };
 }

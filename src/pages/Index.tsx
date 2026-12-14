@@ -1,3 +1,4 @@
+import { applyHomeHead } from "@/lib/book-head";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import CatalogSection from "@/components/CatalogSection";
@@ -10,6 +11,7 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   const location = useLocation();
+  useLayoutEffect(() => { applyHomeHead(); }, []);
   const previous = useRef<{ hash: string; search: string }>();
   useLayoutEffect(() => {
     const restore = (location.state as { catalogRestore?: CatalogOrigin } | null)?.catalogRestore;

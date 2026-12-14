@@ -6,6 +6,8 @@ import BookDetail from "@/pages/BookDetail";
 import CatalogSection from "@/components/CatalogSection";
 import { selectBooks } from "@/lib/catalog-search";
 import { applyBookHead } from "@/lib/book-head";
+import homeHtml from "../../index.html?raw";
+import { renderBookHead, publicBookUrl } from "@/lib/book-sharing";
 import { allBooks } from "@/data/catalog";
 
 Object.defineProperty(Element.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
@@ -15,7 +17,7 @@ function Inspector() {
   return <><span data-testid="url">{location.pathname}{location.search}{location.hash}</span><button onClick={() => navigate(-1)}>Historique précédent</button></>;
 }
 function View({ entries = ["/?q=vida&tema=memoria-familia&formato=livro#catalogo"] }: { entries?: any[] }) {
-  return <MemoryRouter initialEntries={entries}><Inspector /><Routes><Route path="/" element={<Index />} /><Route path="/livros/:id" element={<BookDetail />} /></Routes></MemoryRouter>;
+  return <MemoryRouter initialEntries={entries}><Inspector /><Routes><Route path="/" element={<Index />} /><Route path="/livros/:id" element={<BookDetail />} /><Route path="/livros/:id/index.html" element={<BookDetail />} /></Routes></MemoryRouter>;
 }
 
 describe("Navigation regressions", () => {
@@ -87,14 +89,32 @@ describe("Navigation regressions", () => {
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
     expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
   });
-  it("sets clean absolute book sharing tags and restores general head", () => {
-    const meta = document.createElement("meta"); meta.name = "description"; meta.content = "Livraria geral"; document.head.appendChild(meta);
-    const initialTitle = document.title;
+  it("restores the real home head even after opening static book HTML directly", () => {
+    document.head.innerHTML = renderBookHead("irma-clecy");
     const restore = applyBookHead(allBooks[0]);
-    expect(document.head.querySelector('meta[property="og:url"]')).toHaveAttribute("content", "https://editoraliz.lovable.app/livros/vladimir-tabua-esmeralda");
-    expect(document.head.querySelector('meta[property="og:image"]')?.getAttribute("content")).toMatch(/^https:\/\//);
-    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://editoraliz.lovable.app/livros/vladimir-tabua-esmeralda");
+    expect(document.head.querySelector('meta[property="og:url"]')).toHaveAttribute("content", publicBookUrl(allBooks[0].id));
+    expect(document.head.querySelector('meta[property="og:title"]')).toHaveAttribute("content", allBooks[0].title);
     restore();
-    expect(meta.content).toBe("Livraria geral"); expect(document.title).toBe(initialTitle); meta.remove();
+    const home = new DOMParser().parseFromString(homeHtml, "text/html");
+    expect(document.title).toBe(home.title);
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(home.head.querySelector('meta[name="description"]')?.getAttribute("content"));
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://editoraliz.lovable.app/");
+    expect(document.head.querySelector('meta[property="og:image:width"]')).toBeNull();
+  });
+  it.each(["/livros/irma-clecy", "/livros/irma-clecy/", "/livros/irma-clecy/index.html"])("replaces legacy or directory entry %s without losing state, query or hash", (pathname) => {
+    const origin = { url: "/?q=clecy#catalogo", focusId: "detalhes-irma-clecy", scrollY: 642 };
+    render(<View entries={["/?q=clecy#catalogo", { pathname, search: "?extra=keep", hash: "#isbn", state: { catalogOrigin: origin } }]} />);
+    expect(screen.getByTestId("url").textContent).toBe("/livros/irma-clecy.html?extra=keep#isbn");
+    expect(screen.getByRole("link", { name: "Voltar ao catálogo" })).toHaveAttribute("href", origin.url);
+    fireEvent.click(screen.getByRole("button", { name: "Historique précédent" }));
+    expect(screen.getByTestId("url").textContent).toBe(origin.url);
+  });
+  it("copies only the canonical public .html address, not the preview origin", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    render(<View entries={["/livros/irma-clecy.html?extra=keep#isbn"]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Copiar link" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Link copiado."));
+    expect(writeText).toHaveBeenCalledWith("https://editoraliz.lovable.app/livros/irma-clecy.html");
   });
 });

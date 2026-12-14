@@ -1,5 +1,6 @@
+import { bookPath, publicBookUrl, resolveBookId } from "@/lib/book-sharing";
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Share2 } from "lucide-react";
 import { allBooks, ctaLabelFor, lastChecked } from "@/data/catalog";
 import { useCatalogNavigation } from "@/hooks/use-catalog-navigation";
@@ -10,7 +11,14 @@ import { editorial, themeLabels } from "@/data/editorial";
 import Comparison from "@/components/Comparison";
 
 export default function BookDetail() {
-  const { id } = useParams();
+  const { id: segment } = useParams();
+  const id = resolveBookId(segment);
+  const location = useLocation(), navigate = useNavigate();
+  useEffect(() => {
+    if (id && location.pathname !== bookPath(id)) {
+      navigate({ pathname: bookPath(id), search: location.search, hash: location.hash }, { replace: true, state: location.state });
+    }
+  }, [id, location, navigate]);
   const { openBook, origin } = useCatalogNavigation();
   const heading = useRef<HTMLHeadingElement>(null);
   const book = allBooks.find(item => item.id === id);
@@ -24,7 +32,7 @@ export default function BookDetail() {
     return restoreHead;
   }, [book, metadata]);
   const copy = async () => {
-    try { await navigator.clipboard.writeText(`${window.location.origin}/livros/${book.id}`); setFeedback("Link copiado."); }
+    try { await navigator.clipboard.writeText(publicBookUrl(book.id)); setFeedback("Link copiado."); }
     catch { setFeedback("Não foi possível copiar. Copie o endereço na barra do navegador."); }
   };
   const related = relatedBooks(id ?? "");
@@ -42,7 +50,7 @@ export default function BookDetail() {
         {book.id.startsWith("livro-da-vida-") && <div className="mt-5"><Comparison /></div>}
         {book.id === "alfabeto-divino" && <div className="mt-6 border-t border-rule pt-5"><h2 className="font-display text-2xl font-semibold">Cartas Alfabeto do Divino</h2><p className="mt-3 font-body text-sm leading-relaxed">Imagem promocional do produto. Consulte as especificações na Hotmart. Não há visualização de faces ou conteúdo interno nesta ficha.</p><ProductImageDialog image={book.image} title={book.title} /></div>}
       </div></div>
-      {related.length > 0 && <section className="mt-12 border-t border-rule pt-8"><h2 className="font-display text-2xl">Leituras relacionadas</h2><div className="mt-4 flex flex-wrap gap-4">{related.map(({ book: item, shared }) => <div key={item.id} className="max-w-lg"><Link to={`/livros/${item.id}`} onClick={event => openBook(event, item.id, "")} className="editorial-action">{item.title}</Link><p className="mt-2 font-body text-sm">Afinidade: {shared.map(theme => themeLabels[theme]).join(" · ")}.</p></div>)}</div></section>}
+      {related.length > 0 && <section className="mt-12 border-t border-rule pt-8"><h2 className="font-display text-2xl">Leituras relacionadas</h2><div className="mt-4 flex flex-wrap gap-4">{related.map(({ book: item, shared }) => <div key={item.id} className="max-w-lg"><Link to={bookPath(item.id)} onClick={event => openBook(event, item.id, "")} className="editorial-action">{item.title}</Link><p className="mt-2 font-body text-sm">Afinidade: {shared.map(theme => themeLabels[theme]).join(" · ")}.</p></div>)}</div></section>}
     </>}
   </div></main>;
 }

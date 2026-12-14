@@ -1,3 +1,4 @@
+import { bookPath } from "@/lib/book-sharing";
 import { Link, useLocation } from "react-router-dom";
 import { useCatalogNavigation } from "@/hooks/use-catalog-navigation";
 import { catalogAnchor } from "@/lib/catalog-navigation";
@@ -47,10 +48,10 @@ const HeroSection = () => {
             {/* structural rules */}
             <div aria-hidden="true" className="absolute inset-4 border border-ink/15" />
             <div aria-hidden="true" className="absolute inset-x-4 bottom-[14%] h-px bg-ink/15" />
-            <Link id="hero-vladimir" onClick={event => openBook(event, "vladimir-tabua-esmeralda", "hero-vladimir")} to="/livros/vladimir-tabua-esmeralda" aria-label="Ver detalhes: Vladimir e a Tábua de Esmeralda" className="absolute left-[9%] top-[8%] w-[46%] -rotate-[4deg]">
+            <Link id="hero-vladimir" onClick={event => openBook(event, "vladimir-tabua-esmeralda", "hero-vladimir")} to={bookPath("vladimir-tabua-esmeralda")} aria-label="Ver detalhes: Vladimir e a Tábua de Esmeralda" className="absolute left-[9%] top-[8%] w-[46%] -rotate-[4deg]">
               <img src={vladimir.url} alt="Capa de Vladimir e a Tábua de Esmeralda" className="w-full border border-ink/30 shadow-[3px_4px_5px_hsl(var(--ed-ink)/0.35)]" />
             </Link>
-            <Link id="hero-clecy" onClick={event => openBook(event, "irma-clecy", "hero-clecy")} to="/livros/irma-clecy" aria-label="Ver detalhes: Irmã Clecy: A mãe dos migrantes" className="absolute right-[9%] top-[20%] w-[46%] rotate-[3deg]">
+            <Link id="hero-clecy" onClick={event => openBook(event, "irma-clecy", "hero-clecy")} to={bookPath("irma-clecy")} aria-label="Ver detalhes: Irmã Clecy: A mãe dos migrantes" className="absolute right-[9%] top-[20%] w-[46%] rotate-[3deg]">
               <img src={irmaClecy.url} alt="Capa de Irmã Clecy: A mãe dos migrantes" className="w-full border border-ink/30 shadow-[3px_4px_5px_hsl(var(--ed-ink)/0.35)]" />
             </Link>
             <p className="absolute inset-x-4 bottom-2 bg-paper/95 p-1.5 font-ui text-[10px] leading-relaxed text-ink sm:inset-x-6 sm:bottom-4 sm:p-2 sm:text-xs">Vladimir e a Tábua de Esmeralda<br />Irmã Clecy: A mãe dos migrantes</p>
