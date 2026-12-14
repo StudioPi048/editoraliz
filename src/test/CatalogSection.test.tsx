@@ -79,6 +79,14 @@ describe("CatalogSection", () => {
     expect(container.querySelector('a[href*="X106406130U"]')).toBeNull();
   });
 
+  it("announces each card's price on focus via aria-describedby", () => {
+    render(<CatalogSection />);
+    cards().forEach((item, i) => {
+      const id = within(item).getByRole("link").getAttribute("aria-describedby")!;
+      expect(norm(document.getElementById(id)!.textContent)).toBe(`R$ ${prices[i]}`);
+    });
+  });
+
   it("shows the price note with the last check date", () => {
     render(<CatalogSection />);
     expect(screen.getByText(/Preços à vista\. Frete e disponibilidade na loja\./)).toBeInTheDocument();

@@ -1,3 +1,0 @@
-- Editorial palette tokens are `--ed-*` in src/index.css (Tailwind: paper, ink, slate, print-lavender, rule, warm-white); why: scoped catalogue look without touching legacy tokens.
-- Book covers live in `allBooks` in CatalogSection.tsx, prices/links/last-check in src/data/commerce.json (shared with scripts/atualizar-precos.mjs); each book has a stable `id`, card anchor is `#livro-<id>`; why: guide cards link to catalogue entries.
-- Store CTA label is derived from the link's domain (`ctaLabelFor`); why: never show a merchant that doesn't match the URL.

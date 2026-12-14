@@ -1,6 +1,6 @@
 // Atualiza os preços Um Livro em src/data/commerce.json (Hotmart não é consultada).
 // Grava o arquivo somente se TODOS os livros Um Livro forem confirmados.
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, rename, rm } from "node:fs/promises";
 
 const FILE = new URL("../src/data/commerce.json", import.meta.url);
 const HOST = "loja.umlivro.com.br";
@@ -15,6 +15,7 @@ async function check([id, book]) {
   const url = new URL(book.url);
   if (url.protocol !== "https:" || url.hostname !== HOST) throw new Error(`${id}: URL fora de https://${HOST}`);
   const res = await fetch(API + url.pathname, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+  if (res.status === 403) throw new Error(`${id}: HTTP 403 (acesso recusado pela loja)`);
   if (res.status !== 200) throw new Error(`${id}: HTTP ${res.status}`);
   const products = await res.json();
   if (!Array.isArray(products)) throw new Error(`${id}: resposta inesperada`);
@@ -24,7 +25,7 @@ async function check([id, book]) {
   if (sellers.length !== 1) throw new Error(`${id}: ${sellers.length} vendedores UmLivro`);
   const offer = sellers[0].commertialOffer;
   if (offer?.IsAvailable !== true) throw new Error(`${id}: indisponível`);
-  if (typeof offer.Price !== "number" || !(offer.Price > 0)) throw new Error(`${id}: preço inválido`);
+  if (typeof offer.Price !== "number" || !Number.isFinite(offer.Price) || !(offer.Price > 0)) throw new Error(`${id}: preço inválido`);
   return [id, Math.round(offer.Price * 100)];
 }
 
@@ -38,6 +39,13 @@ for (const [id, cents] of results) {
   console.log(`${id}: ${old} -> ${cents}${old === cents ? "" : "  (alterado)"}`);
   data.books[id].priceCents = cents;
 }
-data.lastChecked = new Date().toISOString().slice(0, 10);
-await writeFile(FILE, JSON.stringify(data, null, 2) + "\n");
+data.lastChecked = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+const tmp = new URL(`../src/data/.commerce.${process.pid}.tmp`, import.meta.url);
+try {
+  await writeFile(tmp, JSON.stringify(data, null, 2) + "\n");
+  await rename(tmp, FILE);
+} catch (err) {
+  await rm(tmp, { force: true });
+  throw err;
+}
 console.log(`OK: ${results.length} livros conferidos em ${data.lastChecked}.`);

@@ -9,7 +9,7 @@ const HeroSection = () => {
           <p className="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-slate">Editora LIZ</p>
           <h1
             id="hero-titulo"
-            className="mt-4 font-display text-[2.1rem] font-bold leading-[1.08] text-ink sm:text-5xl lg:text-[3.6rem]"
+            className="mt-4 font-display text-[2.1rem] font-bold leading-[1.08] text-ink [text-wrap:balance] sm:text-5xl lg:text-[3.6rem]"
           >
             Histórias que revelam aquilo que a sua alma <em className="font-semibold italic text-slate">sempre soube.</em>
           </h1>

@@ -84,6 +84,7 @@ const BookCard = ({ book }: { book: Book }) => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${cta}: ${book.title} (abre em nova aba)`}
+        aria-describedby={`preco-${book.id}`}
         className="group flex w-full flex-col bg-warm-white border border-rule transition-colors hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate"
       >
         <div className="bg-paper border-b border-rule p-3 sm:p-5">
@@ -101,9 +102,9 @@ const BookCard = ({ book }: { book: Book }) => {
             {book.title}
           </h3>
           <div className="mt-auto flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-3 sm:gap-y-1.5 border-t border-rule pt-3 font-ui">
-            <span className="tabular whitespace-nowrap text-sm sm:text-base font-semibold text-ink">{book.price}</span>
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm font-semibold text-slate underline-offset-4 group-hover:underline">
-              {cta}
+            <span id={`preco-${book.id}`} className="tabular whitespace-nowrap text-sm sm:text-base font-semibold text-ink">{book.price}</span>
+            <span className="inline-flex max-w-full items-center gap-1.5 text-xs leading-snug sm:text-sm font-semibold text-slate underline-offset-4 group-hover:underline">
+              <span className="min-w-0">{cta}</span>
               <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 transition-transform motion-safe:group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.25"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
             </span>
           </div>
