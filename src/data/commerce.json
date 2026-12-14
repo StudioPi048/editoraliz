@@ -1,0 +1,19 @@
+{
+  "lastChecked": "2026-12-14",
+  "books": {
+    "vladimir-tabua-esmeralda": { "merchant": "umlivro", "isbn": "9786597601325", "priceCents": 4500, "url": "https://loja.umlivro.com.br/vladimir-e-a-tabua-de-esmeralda--autoconhecimento--relacionamento-e-transicao-de-carreira-sob-a-otica-da-psicogenealogi-8507665/p" },
+    "irma-clecy": { "merchant": "umlivro", "isbn": "9786597601332", "priceCents": 4990, "url": "https://loja.umlivro.com.br/irma-clecy--a-mae-dos-migrantes-8515869/p" },
+    "codigo-sagrado-dentes": { "merchant": "umlivro", "isbn": "9786597601301", "priceCents": 13500, "url": "https://loja.umlivro.com.br/o-codigo-sagrado-dos-dentes--a-leitura-simbolica-dos-dentes-a-partir-da-psicogenealogia--cabala-e-decodificacao-dental-8515466/p" },
+    "tecendo-vida-crianca": { "merchant": "umlivro", "isbn": "9786599979811", "priceCents": 8500, "url": "https://loja.umlivro.com.br/tecendo-a-vida-para-nossa-crianca-sob-olhar-da-psicogenealogia-7422757/p" },
+    "fe-com-le": { "merchant": "umlivro", "isbn": "9786599979835", "priceCents": 6500, "url": "https://loja.umlivro.com.br/fe-com-le--le-com-fe-leticia-kuchockowolec-baccin-7422759/p" },
+    "caminho-individual": { "merchant": "umlivro", "isbn": "9786599979873", "priceCents": 5990, "url": "https://loja.umlivro.com.br/o-caminho-e-individual--a-caminhada-e-coletiva--autoconhecimento--relacionamento-e-transicao-de-carreira-sob-a-otica-da-7422764/p" },
+    "livro-da-vida-pb": { "merchant": "hotmart", "priceCents": 11000, "url": "https://hotmart.com/pt-br/marketplace/produtos/o-livro-da-vida-preto-e-branco/I97168064N" },
+    "livro-da-vida-colorido": { "merchant": "umlivro", "isbn": "9786599979859", "priceCents": 13000, "url": "https://loja.umlivro.com.br/o-livro-da-vida-colorido-7422761/p" },
+    "tecendo-vida-organizacoes": { "merchant": "umlivro", "isbn": "9786599979804", "priceCents": 5501, "url": "https://loja.umlivro.com.br/tecendo-a-vida-nas-organizacoes-um-olhar-diferente-a-alma-do-negocio-7422760/p" },
+    "ato-simbolico": { "merchant": "umlivro", "isbn": "9786599979897", "priceCents": 12300, "url": "https://loja.umlivro.com.br/ato-simbolico-na-psicogenealogia--portas-para-o-infinito-7557517/p" },
+    "sentido-gestacional": { "merchant": "umlivro", "isbn": "9786599817809", "priceCents": 14500, "url": "https://loja.umlivro.com.br/projeto-sentido-gestacional-psicogenealogia-viva-7422758/p" },
+    "raizes-do-nome": { "merchant": "umlivro", "isbn": "9786599979866", "priceCents": 22300, "url": "https://loja.umlivro.com.br/raizes-do-nome-leticia-kuchockowolec-baccin-7422762/p" },
+    "alfabeto-divino": { "merchant": "hotmart", "priceCents": 16500, "url": "https://go.hotmart.com/W97168120J" },
+    "manual-psicogenealogia": { "merchant": "umlivro", "isbn": "9786599979880", "priceCents": 23000, "url": "https://loja.umlivro.com.br/manual-da-psicogenealogia-leticia-kuchockowolec-baccin-7422763/p" }
+  }
+}

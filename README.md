@@ -380,3 +380,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Preços do catálogo
+
+Preços, links e data da última conferência ficam em `src/data/commerce.json` (o site é estático e usa esse arquivo; não há sincronia em tempo real).
+
+- Ver o preço: abra a ficha do livro na Um Livro (link no JSON).
+- Atualizar: `npm run atualizar-precos` consulta os 12 livros da Um Livro e só grava o JSON se todos forem confirmados (disponíveis, ISBN e vendedor UmLivro exatos). Preços Hotmart são editados à mão.
+- Depois: revise o diff, faça commit e publique o site para os novos preços aparecerem.

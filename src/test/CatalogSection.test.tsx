@@ -20,11 +20,12 @@ const titles = [
   "Manual da Psicogenealogia",
 ];
 
-const umLivro = {
-  "Vladimir e a Tábua de Esmeralda":
-    "https://loja.umlivro.com.br/vladimir-e-a-tabua-de-esmeralda--autoconhecimento--relacionamento-e-transicao-de-carreira-sob-a-otica-da-psicogenealogi-8507665/p",
-  "Irmã Clecy: A mãe dos migrantes": "https://loja.umlivro.com.br/irma-clecy--a-mae-dos-migrantes-8515869/p",
+const prices = ["45,00","49,90","135,00","85,00","65,00","59,90","110,00","130,00","55,01","123,00","145,00","223,00","165,00","230,00"];
+const hotmart = {
+  "O Livro da Vida (P&B)": "https://hotmart.com/pt-br/marketplace/produtos/o-livro-da-vida-preto-e-branco/I97168064N",
+  "Cartas Alfabeto do Divino": "https://go.hotmart.com/W97168120J",
 };
+const norm = (t: string | null) => (t ?? "").replace(/\u00a0/g, " ");
 
 const cards = () => within(screen.getByRole("region", { name: "Catálogo" })).getAllByRole("listitem");
 
@@ -46,13 +47,42 @@ describe("CatalogSection", () => {
     labels.forEach((label, i) => expect(label).toContain(titles[i]));
   });
 
-  it("keeps the Um Livro links and label on the two books without confirmed price", () => {
+  it("shows the 14 verified cash prices in BRL", () => {
     render(<CatalogSection />);
-    Object.entries(umLivro).forEach(([title, href]) => {
-      const link = screen.getByRole("link", { name: new RegExp(`^Ver na Um Livro: ${title.replace(/[()]/g, "\\$&")}`) });
-      expect(link).toHaveAttribute("href", href);
-      expect(within(link).queryByText(/^R\$/)).not.toBeInTheDocument();
+    cards().forEach((item, i) => expect(norm(item.textContent)).toContain(`R$ ${prices[i]}`));
+  });
+
+  it("sends 12 books to Um Livro and exactly 2 to Hotmart, one link each", () => {
+    render(<CatalogSection />);
+    let um = 0;
+    cards().forEach((item, i) => {
+      const links = within(item).getAllByRole("link");
+      expect(links).toHaveLength(1);
+      const href = links[0].getAttribute("href")!;
+      const label = links[0].getAttribute("aria-label")!;
+      if (titles[i] in hotmart) {
+        expect(href).toBe(hotmart[titles[i] as keyof typeof hotmart]);
+        expect(label).toMatch(/^Comprar na Hotmart: /);
+      } else {
+        um++;
+        expect(new URL(href).hostname).toBe("loja.umlivro.com.br");
+        expect(label).toMatch(/^Comprar na Um Livro: /);
+      }
     });
+    expect(um).toBe(12);
+  });
+
+  it("has no Hotmart shortcut for O Código Sagrado dos Dentes", () => {
+    const { container } = render(<CatalogSection />);
+    const link = screen.getByRole("link", { name: /O Código Sagrado dos Dentes/ });
+    expect(link.getAttribute("href")).toContain("loja.umlivro.com.br");
+    expect(container.querySelector('a[href*="X106406130U"]')).toBeNull();
+  });
+
+  it("shows the price note with the last check date", () => {
+    render(<CatalogSection />);
+    expect(screen.getByText(/Preços à vista\. Frete e disponibilidade na loja\./)).toBeInTheDocument();
+    expect(screen.getByText("14/12/2026")).toBeInTheDocument();
   });
 
   it("never labels a Hotmart URL as another store", () => {

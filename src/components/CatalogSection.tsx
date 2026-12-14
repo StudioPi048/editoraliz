@@ -12,47 +12,56 @@ import raizesDoNome from "@/assets/raizes-do-nome.png";
 import manual from "@/assets/manual.png";
 import alfabetoDivino from "@/assets/alfabeto-divino.png";
 import codigoSagrado from "@/assets/codigo-sagrado.png";
+import commerce from "@/data/commerce.json";
 
 export interface Book {
   id: string;
   title: string;
-  price?: string;
+  price: string;
+  link: string;
   image?: string;
-  link?: string;
-  linkLabel?: string;
   containImage?: boolean;
 }
 
-export const allBooks: Book[] = [
+const covers: Omit<Book, "price" | "link">[] = [
   {
     id: "vladimir-tabua-esmeralda",
     title: "Vladimir e a Tábua de Esmeralda",
     image: vladimirTabuaEsmeralda.url,
-    link: "https://loja.umlivro.com.br/vladimir-e-a-tabua-de-esmeralda--autoconhecimento--relacionamento-e-transicao-de-carreira-sob-a-otica-da-psicogenealogi-8507665/p",
-    linkLabel: "Ver na Um Livro",
     containImage: true,
   },
   {
     id: "irma-clecy",
     title: "Irmã Clecy: A mãe dos migrantes",
     image: irmaClecy.url,
-    link: "https://loja.umlivro.com.br/irma-clecy--a-mae-dos-migrantes-8515869/p",
-    linkLabel: "Ver na Um Livro",
     containImage: true,
   },
-  { id: "codigo-sagrado-dentes", title: "O Código Sagrado dos Dentes", price: "R$ 135", image: codigoSagrado, link: "https://hotmart.com/pt-br/marketplace/produtos/o-codigo-secreto-do-dentes/X106406130U" },
-  { id: "tecendo-vida-crianca", title: "Tecendo a Vida para a nossa Criança", price: "R$ 55", image: tecendoCrianca, link: "https://hotmart.com/pt-br/marketplace/produtos/tecendo-a-vida-para-a-nossa-crianca-sob-o-olha-da-psicogenealogia/D87917245P" },
-  { id: "fe-com-le", title: "Fé com Lê, Lê com Fé", price: "R$ 65", image: feComLe, link: "https://hotmart.com/pt-br/marketplace/produtos/fe-com-le-le-com-fe/V97168099I" },
-  { id: "caminho-individual", title: "O Caminho é Individual, a Caminhada é Coletiva", price: "R$ 85", image: caminho, link: "https://hotmart.com/pt-br/marketplace/produtos/o-caminho-e-individual-a-caminhada-e-coletiva/V101419597E" },
-  { id: "livro-da-vida-pb", title: "O Livro da Vida (P&B)", price: "R$ 110", image: livroVidaPb, link: "https://hotmart.com/pt-br/marketplace/produtos/o-livro-da-vida-preto-e-branco/I97168064N" },
-  { id: "livro-da-vida-colorido", title: "O Livro da Vida (Colorido)", price: "R$ 130", image: livroVidaColorido, link: "https://go.hotmart.com/D97168130X" },
-  { id: "tecendo-vida-organizacoes", title: "Tecendo a Vida nas Organizações", price: "R$ 110", image: tecendoOrganizacoes, link: "https://go.hotmart.com/Y97168090R?dp=1" },
-  { id: "ato-simbolico", title: "O Ato Simbólico na Psicogenealogia", price: "R$ 123", image: atoSimbolico, link: "https://hotmart.com/pt-br/marketplace/produtos/o-ato-simbolico-na-psicogenealogia/X103458951P" },
-  { id: "sentido-gestacional", title: "Projeto Sentido Gestacional", price: "R$ 145", image: sentidoGestacional, link: "https://go.hotmart.com/N97168080L?dp=1" },
-  { id: "raizes-do-nome", title: "Raízes do Nome", price: "R$ 223", image: raizesDoNome, link: "https://go.hotmart.com/V97663066Y?dp=1" },
-  { id: "alfabeto-divino", title: "Cartas Alfabeto do Divino", price: "R$ 165", image: alfabetoDivino, link: "https://go.hotmart.com/W97168120J" },
-  { id: "manual-psicogenealogia", title: "Manual da Psicogenealogia", price: "R$ 230", image: manual, link: "https://go.hotmart.com/F101419556L" },
+  { id: "codigo-sagrado-dentes", title: "O Código Sagrado dos Dentes", image: codigoSagrado },
+  { id: "tecendo-vida-crianca", title: "Tecendo a Vida para a nossa Criança", image: tecendoCrianca },
+  { id: "fe-com-le", title: "Fé com Lê, Lê com Fé", image: feComLe },
+  { id: "caminho-individual", title: "O Caminho é Individual, a Caminhada é Coletiva", image: caminho },
+  { id: "livro-da-vida-pb", title: "O Livro da Vida (P&B)", image: livroVidaPb },
+  { id: "livro-da-vida-colorido", title: "O Livro da Vida (Colorido)", image: livroVidaColorido },
+  { id: "tecendo-vida-organizacoes", title: "Tecendo a Vida nas Organizações", image: tecendoOrganizacoes },
+  { id: "ato-simbolico", title: "O Ato Simbólico na Psicogenealogia", image: atoSimbolico },
+  { id: "sentido-gestacional", title: "Projeto Sentido Gestacional", image: sentidoGestacional },
+  { id: "raizes-do-nome", title: "Raízes do Nome", image: raizesDoNome },
+  { id: "alfabeto-divino", title: "Cartas Alfabeto do Divino", image: alfabetoDivino },
+  { id: "manual-psicogenealogia", title: "Manual da Psicogenealogia", image: manual },
 ];
+
+type CommerceEntry = { merchant: string; priceCents: number; url: string; isbn?: string };
+const commerceBooks = commerce.books as Record<string, CommerceEntry>;
+
+const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const formatPrice = (cents: number) => brl.format(cents / 100);
+
+export const allBooks: Book[] = covers.map((b) => {
+  const c = commerceBooks[b.id];
+  return { ...b, price: formatPrice(c.priceCents), link: c.url };
+});
+
+export const lastChecked = commerce.lastChecked.split("-").reverse().join("/");
 
 export const merchantFor = (url?: string) => {
   if (!url) return undefined;
@@ -63,7 +72,6 @@ export const merchantFor = (url?: string) => {
 
 export const ctaLabelFor = (book: Book) => {
   const merchant = merchantFor(book.link);
-  if (book.linkLabel) return book.linkLabel;
   return merchant ? `Comprar na ${merchant}` : "Ver detalhes";
 };
 
@@ -92,13 +100,9 @@ const BookCard = ({ book }: { book: Book }) => {
           <h3 className="font-display text-[0.95rem] sm:text-lg font-semibold leading-snug text-ink">
             {book.title}
           </h3>
-          <div className="mt-auto flex flex-col items-start gap-1.5 sm:flex-row sm:items-end sm:justify-between sm:gap-2 border-t border-rule pt-3 font-ui">
-            {book.price ? (
-              <span className="tabular whitespace-nowrap text-sm sm:text-base font-semibold text-ink">{book.price}</span>
-            ) : (
-              <span aria-hidden="true" className="hidden sm:block" />
-            )}
-            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate underline-offset-4 group-hover:underline sm:text-right">
+          <div className="mt-auto flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-3 sm:gap-y-1.5 border-t border-rule pt-3 font-ui">
+            <span className="tabular whitespace-nowrap text-sm sm:text-base font-semibold text-ink">{book.price}</span>
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm font-semibold text-slate underline-offset-4 group-hover:underline">
               {cta}
               <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 transition-transform motion-safe:group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.25"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
             </span>
@@ -127,6 +131,9 @@ const CatalogSection = () => {
             <a href="#autora" className="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate">Sobre a autora</a>
           </nav>
         </header>
+        <p className="-mt-4 mb-6 md:-mt-5 md:mb-8 font-ui text-xs sm:text-sm text-ink/65">
+          Preços à vista. Frete e disponibilidade na loja. Última conferência: <time className="tabular" dateTime={commerce.lastChecked}>{lastChecked}</time>.
+        </p>
         <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {allBooks.map((book) => (
             <BookCard key={book.id} book={book} />
