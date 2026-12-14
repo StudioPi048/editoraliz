@@ -46,11 +46,20 @@ const Navbar = () => {
         </ul>
         <a
           href="#catalogo"
-          className="hidden sm:inline-flex font-body text-xs tracking-wide px-4 py-2 rounded-full border border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+          className="hidden md:inline-flex font-body text-xs tracking-wide px-4 py-2 rounded-full border border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
         >
           Livros
         </a>
       </div>
+      <ul className="md:hidden flex gap-5 overflow-x-auto px-6 pb-2 font-ui text-sm font-semibold">
+        {links.map((l) => (
+          <li key={l.href} className="shrink-0">
+            <a href={l.href} className="text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate">
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 };

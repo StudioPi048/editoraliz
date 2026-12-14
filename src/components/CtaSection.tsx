@@ -1,37 +1,18 @@
-import { motion } from "framer-motion";
-
 const CtaSection = () => {
   return (
-    <section className="section-padding bg-lavender-soft">
-      <div className="max-w-3xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
+    <section aria-label="Voltar ao catálogo" className="bg-slate text-warm-white">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-5 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <p className="font-display text-2xl leading-snug md:text-3xl">
+          Sua história não começou em você.{" "}
+          <em className="text-print-lavender">Mas pode ser transformada por você.</em>
+        </p>
+        <a
+          href="#catalogo"
+          className="inline-flex shrink-0 items-center gap-2 self-start border border-warm-white px-6 py-3.5 font-ui text-sm font-semibold hover:bg-warm-white hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-white md:self-auto"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display text-foreground leading-snug mb-4">
-            Sua história não começou em você.
-          </h2>
-          <p className="text-2xl md:text-3xl font-display italic text-lavender mb-12">
-            Mas pode ser transformada por você.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="#catalogo"
-              className="px-8 py-4 bg-primary text-primary-foreground font-body text-sm tracking-wide rounded-lg hover:opacity-90 transition-opacity"
-            >
-              Explorar os livros
-            </a>
-            <a
-              href="#guia"
-              className="px-8 py-4 border border-primary text-primary font-body text-sm tracking-wide rounded-lg hover:bg-accent transition-colors"
-            >
-              Começar minha jornada
-            </a>
-          </div>
-        </motion.div>
+          Ver o catálogo
+          <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.25"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
+        </a>
       </div>
     </section>
   );

@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         display: ['Playfair Display', 'serif'],
         body: ['Lora', 'serif'],
+        ui: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -65,6 +66,12 @@ export default {
           light: "hsl(var(--warm-light))",
         },
         cream: "hsl(var(--cream))",
+        paper: "hsl(var(--ed-paper))",
+        ink: "hsl(var(--ed-ink))",
+        slate: "hsl(var(--ed-slate))",
+        "print-lavender": "hsl(var(--ed-lavender))",
+        rule: "hsl(var(--ed-rule))",
+        "warm-white": "hsl(var(--ed-warm-white))",
         deep: "hsl(var(--deep))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

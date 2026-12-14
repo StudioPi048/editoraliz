@@ -47,6 +47,14 @@
     --cream: 30 25% 97%;
     --deep: 270 20% 15%;
 
+    /* Editorial catalogue palette */
+    --ed-paper: 38 41% 95%;
+    --ed-ink: 270 21% 13%;
+    --ed-slate: 175 21% 22%;
+    --ed-lavender: 272 33% 84%;
+    --ed-rule: 33 19% 82%;
+    --ed-warm-white: 43 100% 99%;
+
     --font-display: 'Playfair Display', serif;
     --font-body: 'Lora', serif;
 
@@ -104,4 +112,15 @@
     height: 2px;
     background: linear-gradient(90deg, transparent, hsl(var(--lavender) / 0.3), transparent);
   }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums lining-nums; }
+  .scroll-anchor { scroll-margin-top: 6.5rem; }
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

@@ -1,65 +1,56 @@
-import { motion } from "framer-motion";
+import vladimir from "@/assets/vladimir-e-a-tabua-de-esmeralda.jpg.asset.json";
+import irmaClecy from "@/assets/irma-clecy-a-mae-dos-migrantes.jpg.asset.json";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center section-padding overflow-hidden">
-      {/* Subtle background texture */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-      }} />
-      
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-sm tracking-[0.3em] uppercase text-lavender mb-8 font-body"
-        >
-          Editora LIZ
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-medium leading-[1.15] tracking-tight text-foreground mb-8"
-        >
-          Histórias que revelam aquilo que a sua alma{" "}
-          <em className="text-gradient-lavender italic font-normal">sempre soube.</em>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="text-lg md:text-xl text-muted-foreground font-body leading-relaxed max-w-2xl mx-auto mb-12"
-        >
-          A Psicogenealogia como caminho para compreender sua história, curar padrões e ressignificar sua jornada.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
-        >
-          <a
-            href="#catalogo"
-            className="px-8 py-4 bg-primary text-primary-foreground font-body text-sm tracking-wide rounded-lg hover:opacity-90 transition-opacity"
+    <section aria-labelledby="hero-titulo" className="bg-paper">
+      <div className="mx-auto grid max-w-[1240px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-10 md:py-14 lg:gap-16 lg:px-8">
+        <div className="max-w-xl">
+          <p className="font-ui text-xs font-semibold uppercase tracking-[0.18em] text-slate">Editora LIZ</p>
+          <h1
+            id="hero-titulo"
+            className="mt-4 font-display text-[2.1rem] font-bold leading-[1.08] text-ink sm:text-5xl lg:text-[3.6rem]"
           >
-            Conheça os Livros
-          </a>
-          <a
-            href="#guia"
-            className="px-8 py-4 border border-primary text-primary font-body text-sm tracking-wide rounded-lg hover:bg-accent transition-colors"
-          >
-            Descubra por onde começar
-          </a>
-        </motion.div>
+            Histórias que revelam aquilo que a sua alma <em className="font-semibold italic text-slate">sempre soube.</em>
+          </h1>
+          <p className="mt-5 font-body text-base leading-relaxed text-ink/80 md:text-lg">
+            A Psicogenealogia como caminho para compreender sua história, curar padrões e ressignificar sua jornada.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 font-ui">
+            <a
+              href="#catalogo"
+              className="inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3.5 text-sm font-semibold text-warm-white transition-colors hover:bg-slate hover:border-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate"
+            >
+              Explorar catálogo
+              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.25"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
+            </a>
+            <a
+              href="#guia"
+              className="text-sm font-semibold text-ink underline decoration-rule decoration-2 underline-offset-[6px] hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate"
+            >
+              Por onde começar
+            </a>
+          </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-[420px] md:max-w-[460px]">
+          <div className="relative aspect-[4/5] overflow-hidden bg-slate sm:aspect-[4/5]">
+            {/* structural rules */}
+            <div aria-hidden="true" className="absolute inset-4 border border-print-lavender/25" />
+            <div aria-hidden="true" className="absolute inset-x-4 bottom-[14%] h-px bg-print-lavender/25" />
+            <img
+              src={vladimir.url}
+              alt="Capa de Vladimir e a Tábua de Esmeralda"
+              className="absolute left-[10%] top-[10%] w-[50%] -rotate-[4deg] border border-ink/30 shadow-[6px_8px_0_hsl(var(--ed-ink)/0.35)]"
+            />
+            <img
+              src={irmaClecy.url}
+              alt="Capa de Irmã Clecy: A mãe dos migrantes"
+              className="absolute right-[10%] top-[24%] w-[50%] rotate-[3deg] border border-ink/30 shadow-[6px_8px_0_hsl(var(--ed-ink)/0.35)]"
+            />
+          </div>
+        </div>
       </div>
-
-      {/* Organic decorative element */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 };

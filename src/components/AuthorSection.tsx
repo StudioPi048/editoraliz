@@ -3,7 +3,7 @@ import leticiaBaccin from "@/assets/leticia-baccin.png";
 
 const AuthorSection = () => {
   return (
-    <section className="section-padding">
+    <section id="autora" className="section-padding scroll-anchor">
       <div className="max-w-4xl mx-auto">
         <div className="grid md:grid-cols-[1fr_2fr] gap-12 items-center">
           <motion.div
